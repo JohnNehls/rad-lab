@@ -135,6 +135,7 @@ for ax, (method, c) in zip(axes, colors.items()):
 # Label the shared features once, on the top panel only
 top = axes[0]
 top.plot([], [], color="0.55", linewidth=0.8, label="signal")
+top.plot([], [], color="k", linewidth=1.8, label="threshold")
 top.plot([], [], "ko", markersize=5, label="detections")
 top.legend(loc="upper right", framealpha=0.9)
 top.annotate("clutter", (EDGE + 3, 34), fontsize=9, color="0.4", va="top")
