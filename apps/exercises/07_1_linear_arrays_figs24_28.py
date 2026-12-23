@@ -20,7 +20,7 @@ Scaling note vs the reference document:
 """
 
 import numpy as np
-from scipy import signal
+from scipy.signal import windows
 import matplotlib.pyplot as plt
 import rad_lab.uniform_linear_arrays as ula
 
@@ -92,8 +92,8 @@ plt.tight_layout()
 
 ## Figure 27: Weighted vs unweighted, 40 elements ##########################
 Nel = 40
-cheb_window = signal.windows.chebwin(Nel, 30)  # 30 dB Chebyshev sidelobe level
-tay_window = signal.windows.taylor(Nel, sll=35)  # 35 dB Taylor sidelobe level
+cheb_window = windows.chebwin(Nel, 30)  # 30 dB Chebyshev sidelobe level
+tay_window = windows.taylor(Nel, sll=35)  # 35 dB Taylor sidelobe level
 
 fig, axs = plt.subplots(1, 2)
 fig.suptitle(r"Array Factor with Different Weights: 40 elements, $\lambda/2$ spacing")

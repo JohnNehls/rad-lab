@@ -125,7 +125,7 @@ for dc in rdm_list:
     f_axis, r_axis = doppler_process(dc, radar.sample_rate)
 
 # Convert frequency axis to range-rate axis
-rdot_axis = range_rate_from_doppler(f_axis, radar.fcar)
+rdot_axis = range_rate_from_doppler(f_axis, radar.fcar)  # pyright: ignore[reportPossiblyUnboundVariable]
 
 
 ## Step 5: Compare monopulse angle estimates ##################################

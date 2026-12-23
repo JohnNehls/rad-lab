@@ -192,7 +192,6 @@ CFAR_PARAMS = dict(
     n_guard_doppler=2,
     n_train_range=8,
     n_train_doppler=8,
-    pfa=PFA,
 )
 
 R_UNAMB = 3e8 / (2 * radar.prf)  # unambiguous range [m]; the 5 km target aliases in
@@ -212,7 +211,7 @@ for ax, (win, kwargs, label) in zip(axes2, WINDOWS):
         range_window=win,
         range_window_kwargs=kwargs,
     )
-    dets, _ = cfar_2d(dc, method="CA", **CFAR_PARAMS)
+    dets, _ = cfar_2d(dc, pfa=PFA, method="CA", **CFAR_PARAMS)
 
     # There is only one target, so every detection outside a small box around
     # it is a range-sidelobe false alarm.
@@ -247,7 +246,7 @@ for ax, (win, kwargs, label) in zip(axes2, WINDOWS):
 
 axes2[-1].legend(loc="upper right")
 fig2.subplots_adjust(top=0.80)  # room for the two-line panel titles under the suptitle
-fig2.colorbar(mesh, ax=axes2, label="Normalised Magnitude [dB]")
+fig2.colorbar(mesh, ax=axes2, label="Normalised Magnitude [dB]")  # pyright: ignore[reportPossiblyUnboundVariable]
 
 print(
     "\nTakeaway: weighting the replica sinks the LFM range sidelobes below the\n"

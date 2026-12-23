@@ -13,7 +13,8 @@ def noise_checks(noise_dc: np.ndarray, total_dc: np.ndarray) -> None:
         noise_dc (np.ndarray): Pre-processing noise-only datacube.
         total_dc (np.ndarray): Post-processing (signal + noise) datacube.
     """
-    print(f"\n5.3.2 noise check: {np.var(fft.fft(noise_dc, axis=1))=: .4f}")
+    noise_fft_var = np.var(np.asarray(fft.fft(noise_dc, axis=1)))
+    print(f"\n5.3.2 noise check: np.var(fft.fft(noise_dc, axis=1))={noise_fft_var: .4f}")
     print("\nnoise check:")
     noise_var = np.var(total_dc, 1)
     print(f"\t{np.mean(noise_var)=: .4f}")
@@ -41,6 +42,7 @@ def verify_snr(snr_dc: np.ndarray, radar: Radar, target: Target, waveform: Wavef
         target: Target whose return is expected to dominate the RDM.
         waveform: WaveformSample used for the simulation.
     """
+    assert target.rcs is not None, "verify_snr needs target.rcs"
     magnitude = np.abs(snr_dc)
     measured_db = 20 * np.log10(magnitude.max())
     expected_linear = radar_snr(radar, waveform, target.rcs, target.range) * radar.n_pulses

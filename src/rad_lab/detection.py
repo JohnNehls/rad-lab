@@ -23,6 +23,8 @@ Richards, M. A., *Fundamentals of Radar Signal Processing*, 2nd ed.,
 McGraw-Hill, 2014, Ch. 5–6.
 """
 
+from typing import cast
+
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import chi2, ncx2
@@ -206,7 +208,7 @@ def required_snr(pd, pfa, model="swerling0"):
         snr_lin = 10 ** (snr_db / 10)
         return func(snr_lin, pfa) - pd
 
-    return float(brentq(objective, -20, 60))
+    return cast(float, brentq(objective, -20, 60))
 
 
 def required_snr_nci(pd, pfa, n_pulses):
@@ -229,7 +231,7 @@ def required_snr_nci(pd, pfa, n_pulses):
         snr_lin = 10 ** (snr_db / 10)
         return pd_swerling0_nci(snr_lin, pfa, n_pulses) - pd
 
-    return float(brentq(objective, -20, 60))
+    return cast(float, brentq(objective, -20, 60))
 
 
 # ---------------------------------------------------------------------------
@@ -405,7 +407,7 @@ def plot_required_snr_vs_n(
         title = f"Required SNR$_1$ vs $N$ ($P_d = {pd}$, $P_{{fa}} = {pfa:.0e}$)"
 
     snr_exact = [required_snr_nci(pd, pfa, n) for n in n_pulses_range]
-    snr_approx = [albersheim(pd, pfa, n) for n in n_pulses_range]
+    snr_approx = [albersheim(pd, pfa, int(n)) for n in n_pulses_range]
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(n_pulses_range, snr_exact, label="Exact (numerical)")

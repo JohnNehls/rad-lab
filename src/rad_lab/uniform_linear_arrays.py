@@ -217,8 +217,8 @@ def apply_timeshift_due_to_element_position(
     time_shift = range_diff / c.C
     time_ar = np.arange(len(signal_ar)) / fs
     shifted_time = time_ar + time_shift
-    interp_fun = interpolate.interp1d(time_ar, signal_ar, kind="cubic", fill_value="extrapolate")
-    shifted_signal = interp_fun(shifted_time)
+    # A cubic B-spline extrapolates past the ends (as interp1d with fill_value="extrapolate")
+    shifted_signal = interpolate.make_interp_spline(time_ar, signal_ar, k=3)(shifted_time)
 
     return shifted_signal
 

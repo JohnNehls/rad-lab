@@ -9,6 +9,7 @@ import math
 from dataclasses import dataclass, field
 import numpy as np
 from . import constants as c
+from .utilities import FloatOrArray
 
 
 @dataclass
@@ -68,6 +69,7 @@ class Radar:
     @property
     def _stagger_base_samples(self) -> float:
         """Stagger base interval ``T0`` in samples (whole for a valid stagger)."""
+        assert self.pri_stagger is not None
         return self.sample_rate / (self.prf * np.mean(self.pri_stagger))
 
     @property
@@ -99,7 +101,7 @@ class Radar:
         return self.pulse_tx_samples / self.sample_rate
 
 
-def range_unambiguous(prf: float) -> float:
+def range_unambiguous(prf: FloatOrArray) -> FloatOrArray:
     """
     Calculate the maximum unambiguous range for a given pulse repetition frequency.
 
@@ -139,7 +141,7 @@ def range_aliased(range: float, prf: float) -> float:
     return range % range_unambiguous(prf)
 
 
-def frequency_delta_doppler(range_rate: float, f0: float) -> float:
+def frequency_delta_doppler(range_rate: FloatOrArray, f0: float) -> FloatOrArray:
     """
     Calculate the Doppler frequency shift resulting from target motion.
 
@@ -153,7 +155,7 @@ def frequency_delta_doppler(range_rate: float, f0: float) -> float:
     return f0 * (-2 * range_rate / c.C)
 
 
-def range_rate_from_doppler(freq: float, f0: float) -> float:
+def range_rate_from_doppler(freq: FloatOrArray, f0: float) -> FloatOrArray:
     """
     Calculate the range rate that produces a Doppler shift (inverse of `frequency_delta_doppler`).
 
@@ -184,7 +186,7 @@ def frequency_aliased(freq: float, fs: float) -> float:
     return f
 
 
-def range_rate_pm_unambiguous(prf: float, f0: float) -> float:
+def range_rate_pm_unambiguous(prf: FloatOrArray, f0: float) -> FloatOrArray:
     """
     Calculate the unambiguous radial velocity (range rate) limits (+/-).
 

@@ -57,9 +57,9 @@ def test_rcmc_straightens_migration_trajectory():
     R0 = 360.0
 
     datacube, range_axis, dR_grid = _synthesise_range_compressed_target(sar_radar, R0)
-    rdm_before = fft.fft(datacube.copy(), axis=1)
+    rdm_before = np.asarray(fft.fft(datacube.copy(), axis=1))
     rcmc(datacube, sar_radar, range_axis)
-    rdm_after = fft.fft(datacube, axis=1)
+    rdm_after = np.asarray(fft.fft(datacube, axis=1))
 
     f_eta = fft.fftfreq(datacube.shape[1], d=1.0 / sar_radar.prf)
 
@@ -113,9 +113,9 @@ def test_rcmc_is_identity_at_zero_doppler():
     R0 = 360.0
 
     datacube, range_axis, _ = _synthesise_range_compressed_target(sar_radar, R0)
-    rdm_before = fft.fft(datacube.copy(), axis=1)
+    rdm_before = np.asarray(fft.fft(datacube.copy(), axis=1))
     rcmc(datacube, sar_radar, range_axis)
-    rdm_after = fft.fft(datacube, axis=1)
+    rdm_after = np.asarray(fft.fft(datacube, axis=1))
 
     # f_eta=0 lives at index 0 in unshifted FFT order
     np.testing.assert_allclose(rdm_after[:, 0], rdm_before[:, 0], rtol=1e-3, atol=1e-3)

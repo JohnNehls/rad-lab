@@ -14,6 +14,8 @@ from __future__ import annotations
 from enum import StrEnum
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 
 class CfarType(StrEnum):
@@ -145,7 +147,7 @@ def plot_cfar(
     rdm: np.ndarray,
     detections: np.ndarray,
     title: str = "CFAR Detections",
-) -> tuple[plt.Figure, plt.Axes]:
+) -> tuple[Figure, Axes]:
     """Plot an RDM with CFAR detection markers overlaid.
 
     Args:

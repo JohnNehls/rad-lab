@@ -101,8 +101,8 @@ cfar_params = dict(
     n_guard_doppler=3,
     n_train_range=10,
     n_train_doppler=10,
-    pfa=1e-6,
 )
+cfar_pfa = 1e-6
 
 
 def plot_rdm_with_detections(ax, rdot_axis, r_axis, dc, dets, title):
@@ -128,10 +128,10 @@ def plot_rdm_with_detections(ax, rdot_axis, r_axis, dc, dets, title):
 
 
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
-fig.suptitle(f"CFAR Variant Comparison (Pfa={cfar_params['pfa']:.0e})")
+fig.suptitle(f"CFAR Variant Comparison (Pfa={cfar_pfa:.0e})")
 
 for ax, method in zip(axes, ["CA", "GOCA", "SOCA"]):
-    dets, _ = cfar_2d(total_dc, method=method, **cfar_params)
+    dets, _ = cfar_2d(total_dc, pfa=cfar_pfa, method=method, **cfar_params)
     n = dets.sum()
     print(f"  {method}: {n} cells detected")
     mesh = plot_rdm_with_detections(
@@ -139,7 +139,7 @@ for ax, method in zip(axes, ["CA", "GOCA", "SOCA"]):
     )
 
 axes[-1].legend(loc="upper right")
-fig.colorbar(mesh, ax=axes, label="Normalised Magnitude [dB]")
+fig.colorbar(mesh, ax=axes, label="Normalised Magnitude [dB]")  # pyright: ignore[reportPossiblyUnboundVariable]
 
 # -- Scene 2: clutter edge, where the variants actually differ --
 # The GOCA/SOCA halves split leading/lagging in *range* (see cfar_2d), so the
@@ -157,7 +157,7 @@ CNR_DB = 25  # clutter-to-noise ratio [dB]
 
 # A looser Pfa than scene 1 so CA's false-alarm inflation at the edge is
 # visible on a map this size (at 1e-6 it amounts to ~1 false alarm)
-cfar_params2 = {**cfar_params, "pfa": 1e-4}
+cfar_pfa2 = 1e-4
 
 control_tgt = Target(range=250.0, range_rate=-800.0, rcs=1e-3)
 edge_tgt = Target(range=CLUTTER_START - 30.0, range_rate=400.0, rcs=1e-6)
@@ -188,10 +188,10 @@ edge_snr_db = 10 * np.log10(edge_power.max() / noise_power)
 print(f"  edge target SNR: {edge_snr_db:.1f} dB")
 
 fig2, axes2 = plt.subplots(1, 3, figsize=(18, 5))
-fig2.suptitle(f"CFAR at a Clutter Edge (Pfa={cfar_params2['pfa']:.0e}, CNR={CNR_DB} dB)")
+fig2.suptitle(f"CFAR at a Clutter Edge (Pfa={cfar_pfa2:.0e}, CNR={CNR_DB} dB)")
 
 for ax, method in zip(axes2, ["CA", "GOCA", "SOCA"]):
-    dets, _ = cfar_2d(dc2, method=method, **cfar_params2)
+    dets, _ = cfar_2d(dc2, pfa=cfar_pfa2, method=method, **cfar_params)
 
     # No targets lie inside the clutter band, so every detection there is a
     # false alarm.  This counts only the in-clutter false alarms; edge-induced
@@ -222,6 +222,6 @@ for ax, method in zip(axes2, ["CA", "GOCA", "SOCA"]):
     )
 
 axes2[-1].legend(loc="upper right")
-fig2.colorbar(mesh, ax=axes2, label="Normalised Magnitude [dB]")
+fig2.colorbar(mesh, ax=axes2, label="Normalised Magnitude [dB]")  # pyright: ignore[reportPossiblyUnboundVariable]
 
 plt.show()

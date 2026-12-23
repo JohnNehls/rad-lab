@@ -48,6 +48,7 @@ def test_rtm_peak_is_single_pulse_snr():
     quiet_radar = dataclasses.replace(RADAR, op_temp=0)
     r_axis, rtm = rdm.gen_rtm(quiet_radar, waveform, [Return(target=TARGET)])
     snr_rtm = rdm.rtm_to_snr(rtm, RADAR, waveform)  # normalise by the noisy radar's noise
+    assert TARGET.rcs is not None
     expected = radar_snr(RADAR, waveform, TARGET.rcs, TARGET.range)
     i_r = np.argmin(abs(r_axis - TARGET.range))
     assert np.allclose(np.abs(snr_rtm[i_r]) ** 2, expected, rtol=1e-3)

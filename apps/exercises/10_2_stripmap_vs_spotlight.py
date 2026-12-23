@@ -11,6 +11,8 @@ The spotlight aperture is 4× longer, yielding ~4× finer cross-range
 resolution.
 """
 
+from typing import Any
+
 import matplotlib.pyplot as plt
 import numpy as np
 from rad_lab import sar, SarRadar, SarTarget, lfm_waveform
@@ -26,7 +28,7 @@ targets = [
 ]
 
 # -- Shared RF parameters --
-common = dict(
+common: dict[str, Any] = dict(
     fcar=10e9,
     tx_power=1e3,
     tx_gain=10 ** (30 / 10),

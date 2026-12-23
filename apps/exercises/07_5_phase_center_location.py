@@ -13,7 +13,7 @@ Note: the reference document has an error in the phase center equation —
 it omits the normalization by the sum of weights.
 """
 
-from scipy import signal
+from scipy.signal import windows
 import numpy as np
 import matplotlib.pyplot as plt
 import rad_lab.uniform_linear_arrays as ula
@@ -23,7 +23,7 @@ plt.rcParams["mathtext.fontset"] = "cm"
 
 # -- Define a 40-element array with Chebyshev weights --
 Nel = 40
-cheb_window = signal.windows.chebwin(Nel, 30)  # 30 dB Chebyshev weights (un-normalized)
+cheb_window = windows.chebwin(Nel, 30)  # 30 dB Chebyshev weights (un-normalized)
 pos_ar = np.linspace(2, 8, Nel) * 1e-3  # element positions [m]
 
 # -- Compute the phase center (weighted centroid of positions) --

@@ -32,7 +32,7 @@ Key takeaways:
 """
 
 import numpy as np
-from scipy import signal
+from scipy.signal import windows
 import matplotlib.pyplot as plt
 import rad_lab.uniform_linear_arrays as ula
 import rad_lab.monopulse as mp
@@ -112,7 +112,7 @@ for snr_db in snr_db_list:
         # -- Method 3: frequency-domain monopulse ratio at the peak bin --
         # The windowed FFT integrates the record; the peak bin holds the
         # target, so this mirrors the coherently integrated time estimate.
-        f_signals = [np.fft.fft(s * signal.windows.chebwin(s.size, 60)) for s in received_signals]
+        f_signals = [np.fft.fft(s * windows.chebwin(s.size, 60)) for s in received_signals]
         peak = np.argmax(np.abs(f_signals[0]))
         f_theta = mp.monopulse_angle_at_peak_deg(f_signals[0], f_signals[1], dx)
         e_freq_ratio.append(abs(f_theta - tgt_angle))

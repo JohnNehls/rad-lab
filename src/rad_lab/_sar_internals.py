@@ -171,7 +171,9 @@ def azimuth_matched_filter(
         h_ref = np.exp(-1j * 4 * np.pi / sar_radar.wavelength * R_history)
 
         # Matched filter = correlation via FFT: ifft(FFT(data) * conj(FFT(h_ref)))
-        datacube[k, :] = fft.fftshift(fft.ifft(fft.fft(datacube[k, :]) * np.conj(fft.fft(h_ref))))
+        datacube[k, :] = fft.fftshift(
+            fft.ifft(fft.fft(datacube[k, :]) * np.conj(np.asarray(fft.fft(h_ref))))
+        )
 
     # Cross-range axis maps directly to along-track position
     cross_range_axis = along_track.copy()
@@ -284,6 +286,8 @@ def rcmc(
         datacube[k, :] = np.sum(weights * gathered, axis=0)
 
     if debug:
+        from .sar import _plot_rdm
+
         _plot_rdm(range_axis, f_eta, datacube, "RDM after RCMC")
 
     # Back to slow-time so downstream stages see the expected domain

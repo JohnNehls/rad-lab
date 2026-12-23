@@ -66,7 +66,14 @@ for sv in steer_vec:
 
 # -- Display each element's RDM --
 for i in range(len(steer_vec)):
-    rdm.plot_rdm(rdot_axis, r_axis, dc_list[i], f"{i=}", cbar_min=-100, volt_to_dbm=True)
+    rdm.plot_rdm(
+        rdot_axis,  # pyright: ignore[reportPossiblyUnboundVariable]
+        r_axis,  # pyright: ignore[reportPossiblyUnboundVariable]
+        dc_list[i],
+        f"{i=}",
+        cbar_min=-100,
+        volt_to_dbm=True,
+    )
 
 # -- Apply monopulse at the peak RDM cell to estimate angle --
 f_measured_theta = mp.monopulse_angle_at_peak_deg(dc_list[0], dc_list[1], dx)

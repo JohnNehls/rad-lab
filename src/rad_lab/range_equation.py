@@ -10,6 +10,7 @@ import math
 from . import constants as c
 from .pulse_doppler_radar import Radar
 from .waveform import WaveformSample
+from .utilities import FloatOrArray
 
 
 def signal_range_eqn(
@@ -77,12 +78,12 @@ def snr_range_eqn_uncoded(
     Gr: float,
     sigma: float,
     wavelength: float,
-    R: float,
+    R: FloatOrArray,
     B: float,
     F: float,
     L: float,
     T: float,
-) -> float:
+) -> FloatOrArray:
     """
     Calculate the single-pulse Signal-to-Noise Ratio (SNR) for an uncoded pulse.
     All gain and loss factors must be in linear (unitless) form.
@@ -113,13 +114,13 @@ def snr_range_eqn(
     Gr: float,
     sigma: float,
     wavelength: float,
-    R: float,
+    R: FloatOrArray,
     B: float,
     F: float,
     L: float,
     T: float,
     time_bandwidth_prod: float,
-) -> float:
+) -> FloatOrArray:
     """
     Calculate the single-pulse Signal-to-Noise Ratio (SNR) for a pulse with pulse compression.
     All gain and loss factors must be in linear (unitless) form.
@@ -151,14 +152,14 @@ def snr_range_eqn_cp(
     Gr: float,
     sigma: float,
     wavelength: float,
-    R: float,
+    R: FloatOrArray,
     B: float,
     F: float,
     L: float,
     T: float,
     n_p: float,
     time_bandwidth_prod: float,
-) -> float:
+) -> FloatOrArray:
     """
     Calculate the Signal-to-Noise Ratio (SNR) after coherent processing of multiple pulses.
     All gain and loss factors must be in linear (unitless) form.
@@ -192,14 +193,14 @@ def snr_range_eqn_bpsk_cp(
     Gr: float,
     sigma: float,
     wavelength: float,
-    R: float,
+    R: FloatOrArray,
     B: float,
     F: float,
     L: float,
     T: float,
     n_p: float,
     n_c: float,
-) -> float:
+) -> FloatOrArray:
     """
     Calculate the Signal-to-Noise Ratio (SNR) for Binary Phase Shift Keying (BPSK) pulses after coherent processing.
     All gain and loss factors must be in linear (unitless) form.
@@ -230,13 +231,13 @@ def snr_range_eqn_duty_factor_pulses(
     Gr: float,
     sigma: float,
     wavelength: float,
-    R: float,
+    R: FloatOrArray,
     F: float,
     L: float,
     T: float,
     Tcpi: float,
     tau_df: float,
-) -> float:
+) -> FloatOrArray:
     """
     Calculate the Signal-to-Noise Ratio (SNR) using the duty factor and coherent processing interval.
     All gain and loss factors must be in linear (unitless) form.

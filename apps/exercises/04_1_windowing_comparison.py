@@ -13,7 +13,7 @@ Key takeaways:
 - **Taylor:** compromise — low near-in sidelobes with moderate mainlobe widening.
 """
 
-from scipy import signal
+from scipy.signal import windows
 import matplotlib.pyplot as plt
 from rad_lab.waveform import uncoded_pulse
 from rad_lab.waveform_helpers import plot_pulse_and_spectrum
@@ -31,9 +31,9 @@ bw = 11e6  # pulse bandwidth [Hz]
 t_u, mag_u = uncoded_pulse(fs, bw)
 
 # -- Create window functions (same length as the pulse) --
-chwin = signal.windows.chebwin(mag_u.size, 60)  # Chebyshev, 60 dB sidelobe suppression
-bhwin = signal.windows.blackmanharris(mag_u.size)  # Blackman-Harris
-tywin = signal.windows.taylor(mag_u.size)  # Taylor
+chwin = windows.chebwin(mag_u.size, 60)  # Chebyshev, 60 dB sidelobe suppression
+bhwin = windows.blackmanharris(mag_u.size)  # Blackman-Harris
+tywin = windows.taylor(mag_u.size)  # Taylor
 
 # -- Apply each window by element-wise multiplication --
 mag_chwin = chwin * mag_u

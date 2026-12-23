@@ -5,8 +5,13 @@ replacing zeros with the smallest float, and other small signal utilities
 used across the library.
 """
 
+from typing import TypeVar
+
 import numpy as np
 from . import constants as c
+
+# A scalar or an array, for elementwise functions that return the same kind
+FloatOrArray = TypeVar("FloatOrArray", float, np.ndarray)
 
 
 def power2db(power: float) -> float:

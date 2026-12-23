@@ -10,6 +10,8 @@ from __future__ import annotations
 import numpy as np
 from scipy import signal
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 
 def ambiguity_function(
@@ -74,7 +76,7 @@ def plot_ambiguity(
     title: str = "Ambiguity Function",
     db: bool = True,
     db_floor: float = -40,
-) -> tuple[plt.Figure, plt.Axes]:
+) -> tuple[Figure, Axes]:
     """Plot the ambiguity surface as a colourmap.
 
     Args:
@@ -120,7 +122,7 @@ def plot_zero_cuts(
     title: str = "Ambiguity Function — Zero Cuts",
     db: bool = True,
     db_floor: float = -40,
-) -> tuple[plt.Figure, tuple[plt.Axes, plt.Axes]]:
+) -> tuple[Figure, tuple[Axes, Axes]]:
     """Plot the zero-Doppler and zero-delay cuts of the ambiguity function.
 
     Args:

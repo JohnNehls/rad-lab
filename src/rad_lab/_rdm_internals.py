@@ -151,6 +151,7 @@ def add_jammer(
     one_way_propagation_phases = _propagation_phase(one_way_delays, radar.fcar)
 
     ea = return_info.platform
+    assert ea is not None, "add_jammer needs return_info.platform"
 
     # Doppler frequency shift for range-rate offset
     doppler_freq_offset = frequency_delta_doppler(ea.rdot_offset, radar.fcar)

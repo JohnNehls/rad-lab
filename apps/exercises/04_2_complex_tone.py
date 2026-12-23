@@ -6,7 +6,7 @@ leakage from the rectangular window is suppressed by applying a Chebyshev
 window before computing the spectrum.
 """
 
-from scipy import signal
+from scipy.signal import windows
 import matplotlib.pyplot as plt
 from rad_lab.waveform import complex_tone_pulse
 from rad_lab.waveform_helpers import plot_pulse_and_spectrum
@@ -20,7 +20,7 @@ bw = 11e6  # pulse bandwidth [Hz]
 t_s, mag_s = complex_tone_pulse(fs, bw, fs / 8)
 
 # -- Apply a Chebyshev window to suppress spectral leakage --
-chwin = signal.windows.chebwin(mag_s.size, 60)  # 60 dB sidelobe suppression
+chwin = windows.chebwin(mag_s.size, 60)  # 60 dB sidelobe suppression
 mag_chwin_s = chwin * mag_s
 
 # -- Compare spectra: without vs with window --

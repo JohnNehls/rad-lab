@@ -116,7 +116,7 @@ for seed in range(n_trials):
         detected = profile > detection.threshold_factor_nci(pfa, n)
         hits[n] += detected[target_bins]
         target_power[n] += profile[target_bins] / n_trials
-        false_alarms[n] += detected[noise_bins].sum()
+        false_alarms[n] += int(detected[noise_bins].sum())
         noise_mean[n] += profile[noise_bins].mean() / n_trials
 
 n_noise = n_trials * noise_bins.sum()

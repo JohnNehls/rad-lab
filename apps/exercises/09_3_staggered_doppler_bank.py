@@ -119,8 +119,9 @@ fig.suptitle("Doppler response of the pulse train (100 pulses, no taper)")
 fig.tight_layout()
 
 # -- Coherent gain: noiseless target, filter at its exact Doppler --
-target = Target(range=4005, range_rate=120, rcs=1)
-snr_1 = radar_snr(radar, waveform, target.rcs, target.range)
+rcs = 1
+target = Target(range=4005, range_rate=120, rcs=rcs)
+snr_1 = radar_snr(radar, waveform, rcs, target.range)
 print(f"\ncoherent gain, {radar.n_pulses} pulses (theory {10 * np.log10(radar.n_pulses):.1f} dB):")
 for label, stagger in staggers.items():
     quiet = dataclasses.replace(radar, op_temp=0, pri_stagger=stagger)
@@ -173,7 +174,7 @@ for col, label in enumerate(map_staggers):
             ax.set_xlabel("Range Rate [m/s]")
         if col == 0:
             ax.set_ylabel("Range [km]")
-fig.colorbar(mesh, ax=axes, label="SNR [dB]")
+fig.colorbar(mesh, ax=axes, label="SNR [dB]")  # pyright: ignore[reportPossiblyUnboundVariable]
 fig.suptitle("Doppler bank on staggered pulses (60 dB Chebyshev taper)")
 
 plt.show()

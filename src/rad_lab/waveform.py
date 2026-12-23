@@ -140,7 +140,7 @@ def complex_tone_pulse(
 
 
 def coded_pulse(
-    sample_rate: float, bw: float, code: list[int], normalize: bool = True
+    sample_rate: float, bw: float, code: list[int] | np.ndarray, normalize: bool = True
 ) -> tuple[np.ndarray, np.ndarray]:
     """Generates a baseband, phase-coded pulse.
 
@@ -151,7 +151,7 @@ def coded_pulse(
     Args:
         sample_rate (float): The sampling rate in Hz.
         bw (float): The chip bandwidth in Hz. The chip duration is 1/bw.
-        code (list[int]): A list of code values, which must be either 1 or -1.
+        code (list[int] | np.ndarray): A list of code values, which must be either 1 or -1.
             The length of the list determines the number of chips.
         normalize (bool, optional): If True, the pulse is normalized to have
             unit energy. Defaults to True.

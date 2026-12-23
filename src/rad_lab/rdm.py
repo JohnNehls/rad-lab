@@ -9,6 +9,8 @@ range-time matrix into a range profile.
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 from . import constants as c
 from .rf_datacube import range_axis
@@ -113,7 +115,7 @@ def gen(
     rdot_axis = range_rate_from_doppler(f_axis, radar.fcar)
 
     ########## Plots and checks ####################################################################
-    if debug:
+    if debug and noise_dc is not None:
         noise_checks(noise_dc, datacube)
     if plot or debug:
         plot_rdm(rdot_axis, r_axis, datacube, f"RDM for {waveform.type}")
@@ -384,7 +386,7 @@ def plot_rdm(
     title: str,
     cbar_min: float = -100,
     volt_to_dbm: bool = True,
-) -> tuple[plt.Figure, plt.Axes]:
+) -> tuple[Figure, Axes]:
     """Plots a range-Doppler matrix (RDM).
 
     The RDM shows radar data after pulse compression and Doppler processing.
@@ -434,7 +436,7 @@ def plot_rdm_snr(
     title: str,
     cbar_min: float = 0,
     volt_ratio_to_db: bool = True,
-) -> tuple[plt.Figure, plt.Axes]:
+) -> tuple[Figure, Axes]:
     """Plots a range-Doppler matrix in terms of Signal-to-Noise Ratio (SNR).
 
     Args:

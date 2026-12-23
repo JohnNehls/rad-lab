@@ -14,6 +14,8 @@ from functools import partial
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 
 from . import constants as c
 from .rf_datacube import number_range_bins, range_axis, data_cube, matchfilter
@@ -111,16 +113,17 @@ def gen(
 
     ########## Populate with target returns ########################################################
     beam_weights_fn = None
-    if sar_radar.scene_center is not None:
+    beamwidth = sar_radar.beamwidth
+    if beamwidth is not None and sar_radar.scene_center is not None:
         # Spotlight: beam steered toward a fixed scene centre
         beam_weights_fn = partial(
             _beam_weights,
             platform_positions,
             scene_center=sar_radar.scene_center,
-            beamwidth=sar_radar.beamwidth,
+            beamwidth=beamwidth,
             pattern=beam_pattern,
         )
-    elif sar_radar.beamwidth is not None:
+    elif beamwidth is not None:
         # Stripmap with beam weighting: body-fixed antenna pointing broadside
         def _stripmap_beam_fn(target_position: list[float]) -> np.ndarray:
             broadside = platform_positions.copy()
@@ -130,7 +133,7 @@ def gen(
                 platform_positions,
                 target_position,
                 scene_center=broadside,
-                beamwidth=sar_radar.beamwidth,
+                beamwidth=beamwidth,
                 pattern=beam_pattern,
             )
 
@@ -187,7 +190,7 @@ def plot_sar_image(
     data: np.ndarray,
     title: str,
     cbar_min: float = -40,
-) -> tuple[plt.Figure, plt.Axes]:
+) -> tuple[Figure, Axes]:
     """Plots a focused SAR image in dB.
 
     Args:

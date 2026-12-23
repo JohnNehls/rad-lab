@@ -7,6 +7,7 @@ the slow-time dimension with an FFT.
 
 import numpy as np
 from scipy import fft, signal
+from scipy.signal import windows
 from . import constants as c
 from .waveform_helpers import matchfilter_with_waveform
 
@@ -133,11 +134,11 @@ def taper(n_taps: int, window: str = "none", window_kwargs: dict | None = None) 
     if name == "none":
         win = np.ones(n_taps)
     elif name == "chebyshev":
-        win = signal.windows.chebwin(n_taps, kwargs.get("at", 60.0))
+        win = windows.chebwin(n_taps, kwargs.get("at", 60.0))
     elif name == "blackman-harris":
-        win = signal.windows.blackmanharris(n_taps)
+        win = windows.blackmanharris(n_taps)
     elif name == "taylor":
-        win = signal.windows.taylor(n_taps, **kwargs)
+        win = windows.taylor(n_taps, **kwargs)
     else:
         raise ValueError(
             f"Unknown window type '{window}'. "

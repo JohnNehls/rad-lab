@@ -73,7 +73,7 @@ def band_limited_complex_noise(
     spectrum[frequency_band_mask] = np.exp(1j * random_phases)
 
     # Inverse FFT to get the time-domain signal
-    noise = fft.ifft(spectrum)
+    noise = np.asarray(fft.ifft(spectrum))
 
     if normalize:
         return _unit_magnitude(noise)

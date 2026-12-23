@@ -7,6 +7,7 @@ plotting pulse shapes with their spectra.
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 import logging
 from scipy import fft
 from scipy.interpolate import interp1d
@@ -105,8 +106,8 @@ def find_width(
 
     # base case
     if ind.size >= 2:
-        t_start = x[ind[0]]
-        t_end = x[ind[-1]]
+        t_start = float(x[ind[0]])
+        t_end = float(x[ind[-1]])
         pulse_width = t_end - t_start
         return pulse_width, t_start, t_end
 
@@ -133,7 +134,7 @@ def plot_pulse_and_spectrum(
     n_pad: int = 0,
     print_bandwidth: bool = True,
     spec_dec: bool = False,
-) -> tuple[plt.Figure, np.ndarray]:
+) -> tuple[Figure, np.ndarray]:
     """Plots a signal in the time and frequency domains.
 
     Generates a two-panel plot showing the signal's magnitude over time and its
@@ -153,9 +154,9 @@ def plot_pulse_and_spectrum(
             decibels (dB). Defaults to False.
 
     Returns:
-        tuple[plt.Figure, np.ndarray[plt.Axes]]: A tuple containing:
-            - plt.Figure: The matplotlib Figure object.
-            - np.ndarray[plt.Axes]: An array of the two matplotlib Axes objects
+        tuple[Figure, np.ndarray[Axes]]: A tuple containing:
+            - Figure: The matplotlib Figure object.
+            - np.ndarray[Axes]: An array of the two matplotlib Axes objects
               (time domain and frequency domain).
     """
     ## time domain ##
@@ -226,7 +227,7 @@ def autocorrelate_waveform(waveform: np.ndarray) -> tuple[np.ndarray, np.ndarray
     Nwf = waveform.size
     Nfft = 2 * Nwf - 1  # add some padding
     WF = fft.fft(waveform, Nfft)
-    autoCor = fft.ifft(WF * np.conj(WF))
+    autoCor = fft.ifft(WF * np.conj(np.asarray(WF)))
     autoCor = fft.fftshift(autoCor)
     index_shift = np.arange(-(Nwf - 1), Nwf)
 
@@ -238,7 +239,7 @@ def plot_pulse_and_autocorrelation(
     mag: np.ndarray,
     title: str | None = None,
     print_width: bool = True,
-) -> tuple[plt.Figure, np.ndarray]:
+) -> tuple[Figure, np.ndarray]:
     """Plots a signal and its autocorrelation.
 
     Generates a two-panel plot showing the signal's magnitude over time and its
@@ -253,9 +254,9 @@ def plot_pulse_and_autocorrelation(
             (FWHM) of the main autocorrelation lobe. Defaults to True.
 
     Returns:
-        tuple[plt.Figure, np.ndarray[plt.Axes]]: A tuple containing:
-            - plt.Figure: The matplotlib Figure object.
-            - np.ndarray[plt.Axes]: An array of the two matplotlib Axes objects
+        tuple[Figure, np.ndarray[Axes]]: A tuple containing:
+            - Figure: The matplotlib Figure object.
+            - np.ndarray[Axes]: An array of the two matplotlib Axes objects
               (time domain and autocorrelation).
     """
     dt = t[1] - t[0]

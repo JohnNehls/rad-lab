@@ -130,7 +130,7 @@ for order in [0, 1, 2]:
         for stride in false_alarms:
             pulses = snr_rtm[:, ::stride]
             threshold = detection.threshold_factor_nci(pfa, pulses.shape[1])
-            false_alarms[stride] += np.sum(rdm.noncoherent_integrate(pulses) > threshold)
+            false_alarms[stride] += int(np.sum(rdm.noncoherent_integrate(pulses) > threshold))
     every, strided = false_alarms[1] / n_cells, false_alarms[order + 1] / n_cells
     print(f"  {order}       {every:.2e}      {strided:.2e}")
 

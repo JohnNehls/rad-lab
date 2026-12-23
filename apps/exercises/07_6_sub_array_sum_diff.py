@@ -33,15 +33,13 @@ el_pos = np.linspace(-L / 2, L / 2, Nel)
 assert Nel % 2 == 0
 sub_arrays = [el_pos[: int(Nel / 2)], el_pos[int(Nel / 2) :]]
 
-# -- Compute each sub-array's complex gain pattern --
-sub_array_gain = []
-for sub_array in sub_arrays:
-    thetas, gain = ula.linear_antenna_gain_meters(sub_array, fc)
-    sub_array_gain.append(gain)
+# -- Compute each sub-array's complex gain pattern (same angle grid for both) --
+thetas, left_gain = ula.linear_antenna_gain_meters(sub_arrays[0], fc)
+_, right_gain = ula.linear_antenna_gain_meters(sub_arrays[1], fc)
 
 # -- Form sum and difference beams --
-sum_gain = sub_array_gain[0] + sub_array_gain[1]  # Sigma: max at boresight
-diff_gain = sub_array_gain[0] - sub_array_gain[1]  # Delta: null at boresight
+sum_gain = left_gain + right_gain  # Sigma: max at boresight
+diff_gain = left_gain - right_gain  # Delta: null at boresight
 
 # The sum beam should peak at boresight; the difference beam should have a
 # null there with its two peaks symmetric about it.
