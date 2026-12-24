@@ -8,7 +8,7 @@
       
       
       
-        <link rel="prev" href="returns.html">
+        <link rel="prev" href="mti.html">
       
       
         <link rel="next" href="rf_datacube.html">
@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/gallery.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -501,6 +501,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="mti.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MTI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -612,6 +640,28 @@
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;noise_power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.range_equation.radar_signal_voltage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;radar_signal_voltage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.range_equation.radar_snr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;radar_snr
       
     </span>
   </a>
@@ -1045,6 +1095,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rad_lab.range_equation.radar_signal_voltage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;radar_signal_voltage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.range_equation.radar_snr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;radar_snr
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rad_lab.range_equation.signal_range_eqn" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1153,7 +1225,9 @@
 
         <p>Radar and one-way link range equations.</p>
 <p>Implements the two-way radar range equation (received signal power and SNR)
-and the one-way Friis transmission equation used for jammer link budgets.</p>
+and the one-way Friis transmission equation used for jammer link budgets.
+<code>radar_signal_voltage</code> and <code>radar_snr</code> evaluate the two-way equation for a
+<code>Radar</code> (and waveform) instead of loose parameters.</p>
 
 
 
@@ -1390,13 +1464,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">261</span>
-<span class="normal">262</span>
-<span class="normal">263</span>
-<span class="normal">264</span>
-<span class="normal">265</span>
-<span class="normal">266</span>
-<span class="normal">267</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">267</span>
 <span class="normal">268</span>
 <span class="normal">269</span>
 <span class="normal">270</span>
@@ -1424,7 +1492,13 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">292</span>
 <span class="normal">293</span>
 <span class="normal">294</span>
-<span class="normal">295</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range</span><span class="p">(</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -1712,13 +1786,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">298</span>
-<span class="normal">299</span>
-<span class="normal">300</span>
-<span class="normal">301</span>
-<span class="normal">302</span>
-<span class="normal">303</span>
-<span class="normal">304</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">304</span>
 <span class="normal">305</span>
 <span class="normal">306</span>
 <span class="normal">307</span>
@@ -1748,7 +1816,13 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">331</span>
 <span class="normal">332</span>
 <span class="normal">333</span>
-<span class="normal">334</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range_bpsk_cp</span><span class="p">(</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range_bpsk_cp</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -2022,13 +2096,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">337</span>
-<span class="normal">338</span>
-<span class="normal">339</span>
-<span class="normal">340</span>
-<span class="normal">341</span>
-<span class="normal">342</span>
-<span class="normal">343</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">343</span>
 <span class="normal">344</span>
 <span class="normal">345</span>
 <span class="normal">346</span>
@@ -2056,7 +2124,13 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">368</span>
 <span class="normal">369</span>
 <span class="normal">370</span>
-<span class="normal">371</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range_dutyfactor_cp</span><span class="p">(</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">max_target_detection_range_dutyfactor_cp</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -2199,19 +2273,19 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">60</span>
 <span class="normal">61</span>
 <span class="normal">62</span>
 <span class="normal">63</span>
 <span class="normal">64</span>
 <span class="normal">65</span>
-<span class="normal">66</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">noise_power</span><span class="p">(</span><span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">noise_power</span><span class="p">(</span><span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the thermal noise power of the receiver.</span>
 
@@ -2224,6 +2298,301 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="sd">        float: Noise power [W]</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">c</span><span class="o">.</span><span class="n">K_BOLTZ</span> <span class="o">*</span> <span class="n">T</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">F</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="rad_lab.range_equation.radar_signal_voltage" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">radar_signal_voltage</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">rcs</span><span class="p">,</span> <span class="nb">range</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Received voltage amplitude [V] at the receiver load from a reflector.</p>
+<p><code>signal_range_eqn</code> with the <code>Radar</code> parameters, as <code>sqrt(R_load * P)</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>radar</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Radar
+
+
+  
+      dataclass
+   (rad_lab.pulse_doppler_radar.Radar)" href="pulse_doppler_radar.html#rad_lab.pulse_doppler_radar.Radar">Radar</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Radar system parameters.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rcs</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Radar cross section [m^2].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>range</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Range to the reflector [m].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">radar_signal_voltage</span><span class="p">(</span><span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span> <span class="n">rcs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">range</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Received voltage amplitude [V] at the receiver load from a reflector.</span>
+
+<span class="sd">    `signal_range_eqn` with the `Radar` parameters, as ``sqrt(R_load * P)``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        radar: Radar system parameters.</span>
+<span class="sd">        rcs: Radar cross section [m^2].</span>
+<span class="sd">        range: Range to the reflector [m].</span>
+<span class="sd">    """</span>
+    <span class="n">power</span> <span class="o">=</span> <span class="n">signal_range_eqn</span><span class="p">(</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">tx_power</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">tx_gain</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">rx_gain</span><span class="p">,</span>
+        <span class="n">rcs</span><span class="p">,</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">C</span> <span class="o">/</span> <span class="n">radar</span><span class="o">.</span><span class="n">fcar</span><span class="p">,</span>
+        <span class="nb">range</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">total_losses</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">RADAR_LOAD</span> <span class="o">*</span> <span class="n">power</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="rad_lab.range_equation.radar_snr" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">radar_snr</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">rcs</span><span class="p">,</span> <span class="nb">range</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Single-pulse SNR after pulse compression [linear].</p>
+<p><code>snr_range_eqn</code> with the <code>Radar</code> parameters and the waveform's bandwidth
+and time-bandwidth product.  Multiply by the number of pulses for the
+coherently integrated SNR.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>radar</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Radar
+
+
+  
+      dataclass
+   (rad_lab.pulse_doppler_radar.Radar)" href="pulse_doppler_radar.html#rad_lab.pulse_doppler_radar.Radar">Radar</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Radar system parameters.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>waveform</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="WaveformSample
+
+
+  
+      dataclass
+   (rad_lab.waveform.WaveformSample)" href="waveform.html#rad_lab.waveform.WaveformSample">WaveformSample</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Transmitted waveform.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rcs</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Radar cross section [m^2].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>range</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Range to the reflector [m].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">radar_snr</span><span class="p">(</span><span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">,</span> <span class="n">rcs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">range</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Single-pulse SNR after pulse compression [linear].</span>
+
+<span class="sd">    `snr_range_eqn` with the `Radar` parameters and the waveform's bandwidth</span>
+<span class="sd">    and time-bandwidth product.  Multiply by the number of pulses for the</span>
+<span class="sd">    coherently integrated SNR.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        radar: Radar system parameters.</span>
+<span class="sd">        waveform: Transmitted waveform.</span>
+<span class="sd">        rcs: Radar cross section [m^2].</span>
+<span class="sd">        range: Range to the reflector [m].</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">snr_range_eqn</span><span class="p">(</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">tx_power</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">tx_gain</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">rx_gain</span><span class="p">,</span>
+        <span class="n">rcs</span><span class="p">,</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">C</span> <span class="o">/</span> <span class="n">radar</span><span class="o">.</span><span class="n">fcar</span><span class="p">,</span>
+        <span class="nb">range</span><span class="p">,</span>
+        <span class="n">waveform</span><span class="o">.</span><span class="n">bw</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">noise_factor</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">total_losses</span><span class="p">,</span>
+        <span class="n">radar</span><span class="o">.</span><span class="n">op_temp</span><span class="p">,</span>
+        <span class="n">waveform</span><span class="o">.</span><span class="n">time_bw_product</span><span class="p">,</span>
+    <span class="p">)</span>
 </code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -2396,13 +2765,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">16</span>
 <span class="normal">17</span>
 <span class="normal">18</span>
 <span class="normal">19</span>
@@ -2414,7 +2777,13 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">25</span>
 <span class="normal">26</span>
 <span class="normal">27</span>
-<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">signal_range_eqn</span><span class="p">(</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">signal_range_eqn</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">L</span><span class="p">:</span> <span class="nb">float</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -2591,13 +2960,7 @@ platform retransmitting a stored pulse directly to the radar receiver.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">37</span>
 <span class="normal">38</span>
 <span class="normal">39</span>
 <span class="normal">40</span>
@@ -2611,7 +2974,13 @@ platform retransmitting a stored pulse directly to the radar receiver.</p>
 <span class="normal">48</span>
 <span class="normal">49</span>
 <span class="normal">50</span>
-<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">signal_range_eqn_one_way</span><span class="p">(</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">signal_range_eqn_one_way</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">L</span><span class="p">:</span> <span class="nb">float</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -2855,7 +3224,11 @@ All gain and loss factors must be in linear (unitless) form.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>float</code></td>            <td>
-                  <code><span title="float">float</span></code>
+                  <code><a class="autorefs autorefs-internal" title="FloatOrArray = TypeVar('FloatOrArray', float, np.ndarray)
+
+  
+      module-attribute
+   (rad_lab.utilities.FloatOrArray)" href="utilities.html#rad_lab.utilities.FloatOrArray">FloatOrArray</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2869,13 +3242,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">105</span>
-<span class="normal">106</span>
-<span class="normal">107</span>
-<span class="normal">108</span>
-<span class="normal">109</span>
-<span class="normal">110</span>
-<span class="normal">111</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">111</span>
 <span class="normal">112</span>
 <span class="normal">113</span>
 <span class="normal">114</span>
@@ -2904,19 +3271,25 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">137</span>
 <span class="normal">138</span>
 <span class="normal">139</span>
-<span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn</span><span class="p">(</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">:</span> <span class="n">FloatOrArray</span><span class="p">,</span>
     <span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">time_bandwidth_prod</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatOrArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the single-pulse Signal-to-Noise Ratio (SNR) for a pulse with pulse compression.</span>
 <span class="sd">    All gain and loss factors must be in linear (unitless) form.</span>
@@ -3179,7 +3552,11 @@ All gain and loss factors must be in linear (unitless) form.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>float</code></td>            <td>
-                  <code><span title="float">float</span></code>
+                  <code><a class="autorefs autorefs-internal" title="FloatOrArray = TypeVar('FloatOrArray', float, np.ndarray)
+
+  
+      module-attribute
+   (rad_lab.utilities.FloatOrArray)" href="utilities.html#rad_lab.utilities.FloatOrArray">FloatOrArray</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3193,13 +3570,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">190</span>
 <span class="normal">191</span>
 <span class="normal">192</span>
 <span class="normal">193</span>
@@ -3228,20 +3599,26 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">216</span>
 <span class="normal">217</span>
 <span class="normal">218</span>
-<span class="normal">219</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_bpsk_cp</span><span class="p">(</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_bpsk_cp</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">:</span> <span class="n">FloatOrArray</span><span class="p">,</span>
     <span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">n_p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">n_c</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatOrArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the Signal-to-Noise Ratio (SNR) for Binary Phase Shift Keying (BPSK) pulses after coherent processing.</span>
 <span class="sd">    All gain and loss factors must be in linear (unitless) form.</span>
@@ -3503,7 +3880,11 @@ All gain and loss factors must be in linear (unitless) form.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>float</code></td>            <td>
-                  <code><span title="float">float</span></code>
+                  <code><a class="autorefs autorefs-internal" title="FloatOrArray = TypeVar('FloatOrArray', float, np.ndarray)
+
+  
+      module-attribute
+   (rad_lab.utilities.FloatOrArray)" href="utilities.html#rad_lab.utilities.FloatOrArray">FloatOrArray</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3517,13 +3898,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">143</span>
-<span class="normal">144</span>
-<span class="normal">145</span>
-<span class="normal">146</span>
-<span class="normal">147</span>
-<span class="normal">148</span>
-<span class="normal">149</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">149</span>
 <span class="normal">150</span>
 <span class="normal">151</span>
 <span class="normal">152</span>
@@ -3555,20 +3930,26 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">178</span>
 <span class="normal">179</span>
 <span class="normal">180</span>
-<span class="normal">181</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_cp</span><span class="p">(</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_cp</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">:</span> <span class="n">FloatOrArray</span><span class="p">,</span>
     <span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">n_p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">time_bandwidth_prod</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatOrArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the Signal-to-Noise Ratio (SNR) after coherent processing of multiple pulses.</span>
 <span class="sd">    All gain and loss factors must be in linear (unitless) form.</span>
@@ -3817,7 +4198,11 @@ All gain and loss factors must be in linear (unitless) form.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>float</code></td>            <td>
-                  <code><span title="float">float</span></code>
+                  <code><a class="autorefs autorefs-internal" title="FloatOrArray = TypeVar('FloatOrArray', float, np.ndarray)
+
+  
+      module-attribute
+   (rad_lab.utilities.FloatOrArray)" href="utilities.html#rad_lab.utilities.FloatOrArray">FloatOrArray</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3831,13 +4216,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">222</span>
-<span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span>
-<span class="normal">228</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">228</span>
 <span class="normal">229</span>
 <span class="normal">230</span>
 <span class="normal">231</span>
@@ -3867,19 +4246,25 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal">255</span>
 <span class="normal">256</span>
 <span class="normal">257</span>
-<span class="normal">258</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_duty_factor_pulses</span><span class="p">(</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_duty_factor_pulses</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">:</span> <span class="n">FloatOrArray</span><span class="p">,</span>
     <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Tcpi</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">tau_df</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatOrArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the Signal-to-Noise Ratio (SNR) using the duty factor and coherent processing interval.</span>
 <span class="sd">    All gain and loss factors must be in linear (unitless) form.</span>
@@ -4111,7 +4496,11 @@ All gain and loss factors must be in linear (unitless) form.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>float</code></td>            <td>
-                  <code><span title="float">float</span></code>
+                  <code><a class="autorefs autorefs-internal" title="FloatOrArray = TypeVar('FloatOrArray', float, np.ndarray)
+
+  
+      module-attribute
+   (rad_lab.utilities.FloatOrArray)" href="utilities.html#rad_lab.utilities.FloatOrArray">FloatOrArray</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4125,13 +4514,7 @@ All gain and loss factors must be in linear (unitless) form.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/range_equation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 75</span>
 <span class="normal"> 76</span>
 <span class="normal"> 77</span>
 <span class="normal"> 78</span>
@@ -4158,18 +4541,24 @@ All gain and loss factors must be in linear (unitless) form.</p>
 <span class="normal"> 99</span>
 <span class="normal">100</span>
 <span class="normal">101</span>
-<span class="normal">102</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_uncoded</span><span class="p">(</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snr_range_eqn_uncoded</span><span class="p">(</span>
     <span class="n">Pt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">Gr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">R</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">:</span> <span class="n">FloatOrArray</span><span class="p">,</span>
     <span class="n">B</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">F</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">L</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">T</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatOrArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the single-pulse Signal-to-Noise Ratio (SNR) for an uncoded pulse.</span>
 <span class="sd">    All gain and loss factors must be in linear (unitless) form.</span>

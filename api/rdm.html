@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/gallery.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -407,10 +407,43 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rad_lab.rdm.doppler_bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;doppler_bank
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rad_lab.rdm.gen" class="md-nav__link">
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.gen_rtm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gen_rtm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.noncoherent_integrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;noncoherent_integrate
       
     </span>
   </a>
@@ -444,6 +477,17 @@
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;plot_rtm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.rtm_to_snr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;rtm_to_snr
       
     </span>
   </a>
@@ -597,6 +641,34 @@
     
   
     Returns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mti.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MTI
   
 
     
@@ -935,10 +1007,43 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rad_lab.rdm.doppler_bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;doppler_bank
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rad_lab.rdm.gen" class="md-nav__link">
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.gen_rtm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gen_rtm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.noncoherent_integrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;noncoherent_integrate
       
     </span>
   </a>
@@ -972,6 +1077,17 @@
     <span class="md-ellipsis">
       
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;plot_rtm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rad_lab.rdm.rtm_to_snr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;rtm_to_snr
       
     </span>
   </a>
@@ -1022,7 +1138,9 @@
         <p>Range-Doppler map (RDM) generation and plotting.</p>
 <p>Provides the <code>gen</code> entry point that simulates a full CPI — adding skin
 and jammer returns to a datacube, applying matched filtering, Doppler
-windowing, and the slow-time FFT — and a set of plot helpers for RTMs and RDMs.</p>
+windowing, and the slow-time FFT — and a set of plot helpers for RTMs and RDMs.
+<code>gen_rtm</code> stops before the Doppler FFT, and <code>noncoherent_integrate</code> turns its
+range-time matrix into a range profile.</p>
 
 
 
@@ -1047,8 +1165,175 @@ windowing, and the slow-time FFT — and a set of plot helpers for RTMs and RDMs
 <div class="doc doc-object doc-function">
 
 
+<h2 id="rad_lab.rdm.doppler_bank" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">doppler_bank</span><span class="p">(</span><span class="n">rtm</span><span class="p">,</span> <span class="n">pulse_times</span><span class="p">,</span> <span class="n">freqs</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Coherent Doppler filter bank for arbitrarily spaced pulses.</p>
+<p>Computes <code>y[r, f] = sum_n x[r, n] exp(-j 2 pi f t_n)</code>, the discrete-time
+Fourier transform evaluated at the actual pulse times.  For evenly spaced
+pulses and <code>freqs</code> on the FFT grid this equals the (unshifted) slow-time
+FFT of <code>doppler_process</code>; with a staggered PRI it is the direct
+replacement.  Same sign convention: a target at range rate <code>v</code> peaks at
+<code>f = -2 v fcar / c</code>.</p>
+<p>A target at a bin's Doppler adds in phase, so the coherent gain is the
+full <code>N</code> whatever the spacing, while unit-variance white noise has
+variance <code>N</code> (<code>sum |w|^2</code> if the RTM was tapered by weights <code>w</code>).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>rtm</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>2D RTM, shape <code>(n_range_bins, n_pulses)</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pulse_times</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Time of each RTM column [s], e.g. <code>radar.pulse_tx_times</code>
+(<code>[mti_order:]</code> after an MTI canceller).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>freqs</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Doppler frequencies of the filters [Hz].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>np.ndarray: Complex range-Doppler map, shape <code>(n_range_bins, len(freqs))</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">doppler_bank</span><span class="p">(</span><span class="n">rtm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">pulse_times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">freqs</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Coherent Doppler filter bank for arbitrarily spaced pulses.</span>
+
+<span class="sd">    Computes ``y[r, f] = sum_n x[r, n] exp(-j 2 pi f t_n)``, the discrete-time</span>
+<span class="sd">    Fourier transform evaluated at the actual pulse times.  For evenly spaced</span>
+<span class="sd">    pulses and ``freqs`` on the FFT grid this equals the (unshifted) slow-time</span>
+<span class="sd">    FFT of `doppler_process`; with a staggered PRI it is the direct</span>
+<span class="sd">    replacement.  Same sign convention: a target at range rate ``v`` peaks at</span>
+<span class="sd">    ``f = -2 v fcar / c``.</span>
+
+<span class="sd">    A target at a bin's Doppler adds in phase, so the coherent gain is the</span>
+<span class="sd">    full ``N`` whatever the spacing, while unit-variance white noise has</span>
+<span class="sd">    variance ``N`` (``sum |w|^2`` if the RTM was tapered by weights ``w``).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        rtm: 2D RTM, shape ``(n_range_bins, n_pulses)``.</span>
+<span class="sd">        pulse_times: Time of each RTM column [s], e.g. ``radar.pulse_tx_times``</span>
+<span class="sd">            (``[mti_order:]`` after an MTI canceller).</span>
+<span class="sd">        freqs: Doppler frequencies of the filters [Hz].</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        np.ndarray: Complex range-Doppler map, shape ``(n_range_bins, len(freqs))``.</span>
+<span class="sd">    """</span>
+    <span class="n">steering</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">pulse_times</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">freqs</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="k">return</span> <span class="n">rtm</span> <span class="o">@</span> <span class="n">steering</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="rad_lab.rdm.gen" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">gen</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s1">'chebyshev'</span><span class="p">,</span> <span class="n">window_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">range_window</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">range_window_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">gen</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s1">'chebyshev'</span><span class="p">,</span> <span class="n">window_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">range_window</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">range_window_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mti_order</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
 
 </h2>
 
@@ -1130,7 +1415,8 @@ To get a noiseless RDM for peak-finding or PSF inspection, set
             <td>
               <div class="doc-md-description">
                 <p>List of <code>Return</code> objects, each
-describing one simulated target or jammer.</p>
+describing one simulated target or jammer, and optionally
+<code>Clutter</code> objects, each describing a band of surface clutter.</p>
               </div>
             </td>
             <td>
@@ -1239,7 +1525,7 @@ sidelobe control (fast-time), analogous to <code>window</code> in Doppler.
 <code>"none"</code> (default) is the plain matched filter, leaving the LFM's
 ~-13.2 dB range sidelobes.  One of <code>"none"</code>, <code>"chebyshev"</code>,
 <code>"blackman-harris"</code>, <code>"taylor"</code>.  See
-<code>range_window</code>.</p>
+<code>taper</code>.</p>
               </div>
             </td>
             <td>
@@ -1261,6 +1547,26 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
             </td>
             <td>
                   <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mti_order</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Order of the MTI pulse canceller applied along slow time
+after the matched filter and before Doppler processing.  <code>0</code>
+(default) disables MTI.  An order-<code>n</code> canceller drops the first
+<code>n</code> pulses.  See <code>mti.apply_canceller</code>; pass the same value to
+<code>to_snr</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
             </td>
           </tr>
       </tbody>
@@ -1295,14 +1601,33 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
     </table>
 
 
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>radar.pri_stagger</code> is set; the Doppler FFT needs a
+constant PRI.  Use <code>gen_rtm</code> for staggered radars.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 23</span>
-<span class="normal"> 24</span>
-<span class="normal"> 25</span>
-<span class="normal"> 26</span>
-<span class="normal"> 27</span>
-<span class="normal"> 28</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 28</span>
 <span class="normal"> 29</span>
 <span class="normal"> 30</span>
 <span class="normal"> 31</span>
@@ -1397,20 +1722,7 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 <span class="normal">120</span>
 <span class="normal">121</span>
 <span class="normal">122</span>
-<span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span>
-<span class="normal">127</span>
-<span class="normal">128</span>
-<span class="normal">129</span>
-<span class="normal">130</span>
-<span class="normal">131</span>
-<span class="normal">132</span>
-<span class="normal">133</span>
-<span class="normal">134</span>
-<span class="normal">135</span>
-<span class="normal">136</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">(</span>
+<span class="normal">123</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">(</span>
     <span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span>
     <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">,</span>
     <span class="n">return_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
@@ -1421,6 +1733,7 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
     <span class="n">window_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">range_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
     <span class="n">range_window_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Generate a Range-Doppler Map (RDM) for a single Coherent Processing Interval (CPI).</span>
 
@@ -1439,7 +1752,8 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 <span class="sd">        waveform: WaveformSample created by a factory function</span>
 <span class="sd">            (e.g. `lfm_waveform`).</span>
 <span class="sd">        return_list: List of `Return` objects, each</span>
-<span class="sd">            describing one simulated target or jammer.</span>
+<span class="sd">            describing one simulated target or jammer, and optionally</span>
+<span class="sd">            `Clutter` objects, each describing a band of surface clutter.</span>
 <span class="sd">        seed: Random number generator seed for reproducibility. Defaults to 0.</span>
 <span class="sd">        plot: If True, plots the final RDM. Defaults to True.</span>
 <span class="sd">        debug: If True, plots intermediate processing steps and prints</span>
@@ -1458,9 +1772,14 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 <span class="sd">            ``"none"`` (default) is the plain matched filter, leaving the LFM's</span>
 <span class="sd">            ~-13.2 dB range sidelobes.  One of ``"none"``, ``"chebyshev"``,</span>
 <span class="sd">            ``"blackman-harris"``, ``"taylor"``.  See</span>
-<span class="sd">            `range_window`.</span>
+<span class="sd">            `taper`.</span>
 <span class="sd">        range_window_kwargs: Optional dict forwarded to the range-window</span>
 <span class="sd">            function (e.g. ``{"at": 60}`` for Chebyshev).</span>
+<span class="sd">        mti_order: Order of the MTI pulse canceller applied along slow time</span>
+<span class="sd">            after the matched filter and before Doppler processing.  ``0``</span>
+<span class="sd">            (default) disables MTI.  An order-``n`` canceller drops the first</span>
+<span class="sd">            ``n`` pulses.  See `mti.apply_canceller`; pass the same value to</span>
+<span class="sd">            `to_snr`.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: ``(rdot_axis, r_axis, datacube)``:</span>
@@ -1468,43 +1787,19 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 <span class="sd">            - **rdot_axis** (*np.ndarray*): 1D range-rate (Doppler) axis [m/s].</span>
 <span class="sd">            - **r_axis** (*np.ndarray*): 1D range axis [m].</span>
 <span class="sd">            - **datacube** (*np.ndarray*): 2D RDM (signal + noise), amplitude in Volts.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If ``radar.pri_stagger`` is set; the Doppler FFT needs a</span>
+<span class="sd">            constant PRI.  Use `gen_rtm` for staggered radars.</span>
 <span class="sd">    """</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">radar</span><span class="o">.</span><span class="n">pri_stagger</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"gen needs a constant PRI for the Doppler FFT; use gen_rtm with pri_stagger"</span>
+        <span class="p">)</span>
 
-    <span class="c1">########## Compute waveform and radar parameters ###############################################</span>
-    <span class="n">waveform</span><span class="o">.</span><span class="n">set_sample</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">)</span>  <span class="c1"># set the recorded sample</span>
-
-    <span class="c1">########## Create range axis for plotting ######################################################</span>
-    <span class="n">r_axis</span> <span class="o">=</span> <span class="n">range_axis</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">number_range_bins</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">prf</span><span class="p">))</span>
-
-    <span class="c1">########## Returns + noise #####################################################################</span>
-    <span class="n">datacube</span> <span class="o">=</span> <span class="n">data_cube</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">prf</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">n_pulses</span><span class="p">)</span>
-    <span class="n">add_returns</span><span class="p">(</span><span class="n">datacube</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">radar</span><span class="p">)</span>
-
-    <span class="c1"># Per-sample voltage variance from the receiver noise PSD: σ² = R · N₀ · fs,</span>
-    <span class="c1"># so a band of width B has variance R · N₀ · B as in continuous-time analysis.</span>
-    <span class="n">rxVolt_noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-        <span class="n">c</span><span class="o">.</span><span class="n">RADAR_LOAD</span> <span class="o">*</span> <span class="n">noise_power</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">noise_factor</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">op_temp</span><span class="p">)</span>
+    <span class="n">r_axis</span><span class="p">,</span> <span class="n">datacube</span><span class="p">,</span> <span class="n">noise_dc</span> <span class="o">=</span> <span class="n">_simulate_rtm</span><span class="p">(</span>
+        <span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">debug</span><span class="p">,</span> <span class="n">range_window</span><span class="p">,</span> <span class="n">range_window_kwargs</span><span class="p">,</span> <span class="n">mti_order</span>
     <span class="p">)</span>
-    <span class="n">noise_dc</span> <span class="o">=</span> <span class="n">unity_variance_complex_noise</span><span class="p">(</span><span class="n">datacube</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="n">rxVolt_noise</span>
-    <span class="n">datacube</span> <span class="o">+=</span> <span class="n">noise_dc</span>
-
-    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-        <span class="n">plot_rtm</span><span class="p">(</span><span class="n">r_axis</span><span class="p">,</span> <span class="n">datacube</span><span class="p">,</span> <span class="s2">"RTM: unprocessed"</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">del</span> <span class="n">noise_dc</span>  <span class="c1"># free the cube-sized buffer before heavy processing</span>
-
-    <span class="c1">########## Match filter ########################################################################</span>
-    <span class="n">matchfilter</span><span class="p">(</span>
-        <span class="n">datacube</span><span class="p">,</span>
-        <span class="n">waveform</span><span class="o">.</span><span class="n">pulse_sample</span><span class="p">,</span>
-        <span class="n">pedantic</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">window</span><span class="o">=</span><span class="n">range_window</span><span class="p">,</span>
-        <span class="n">window_kwargs</span><span class="o">=</span><span class="n">range_window_kwargs</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
-        <span class="n">plot_rtm</span><span class="p">(</span><span class="n">r_axis</span><span class="p">,</span> <span class="n">datacube</span><span class="p">,</span> <span class="s2">"RTM: match filtered"</span><span class="p">)</span>
 
     <span class="c1">########### Doppler process ####################################################################</span>
     <span class="n">chwin_norm_mat</span> <span class="o">=</span> <span class="n">create_window</span><span class="p">(</span>
@@ -1514,16 +1809,429 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 
     <span class="n">f_axis</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">doppler_process</span><span class="p">(</span><span class="n">datacube</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span><span class="p">)</span>  <span class="c1"># r_axis is unchanged</span>
 
-    <span class="c1"># f = -2 fc/c * Rdot -&gt; Rdot = -c f / (2 fc)</span>
-    <span class="n">rdot_axis</span> <span class="o">=</span> <span class="o">-</span><span class="n">c</span><span class="o">.</span><span class="n">C</span> <span class="o">*</span> <span class="n">f_axis</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">radar</span><span class="o">.</span><span class="n">fcar</span><span class="p">)</span>
+    <span class="n">rdot_axis</span> <span class="o">=</span> <span class="n">range_rate_from_doppler</span><span class="p">(</span><span class="n">f_axis</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">fcar</span><span class="p">)</span>
 
     <span class="c1">########## Plots and checks ####################################################################</span>
-    <span class="k">if</span> <span class="n">debug</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">debug</span> <span class="ow">and</span> <span class="n">noise_dc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">noise_checks</span><span class="p">(</span><span class="n">noise_dc</span><span class="p">,</span> <span class="n">datacube</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">plot</span> <span class="ow">or</span> <span class="n">debug</span><span class="p">:</span>
         <span class="n">plot_rdm</span><span class="p">(</span><span class="n">rdot_axis</span><span class="p">,</span> <span class="n">r_axis</span><span class="p">,</span> <span class="n">datacube</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"RDM for </span><span class="si">{</span><span class="n">waveform</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">rdot_axis</span><span class="p">,</span> <span class="n">r_axis</span><span class="p">,</span> <span class="n">datacube</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="rad_lab.rdm.gen_rtm" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">gen_rtm</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">range_window</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">range_window_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mti_order</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a range-time matrix (RTM) for a single CPI.</p>
+<p>The first half of <code>gen</code>: returns plus noise, matched filter, and optional
+MTI, but no Doppler window or slow-time FFT.  Use it where pulses are
+integrated non-coherently (range profiles, search displays) rather than
+coherently.  For the same arguments, applying <code>doppler_process</code> to the
+output reproduces <code>gen</code> with <code>window="none"</code>.</p>
+<p>Output amplitudes are in Volts.  To get per-pulse SNR voltage ratio, pass
+the RTM through <code>rtm_to_snr</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>radar</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Radar
+
+
+  
+      dataclass
+   (rad_lab.pulse_doppler_radar.Radar)" href="pulse_doppler_radar.html#rad_lab.pulse_doppler_radar.Radar">Radar</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Radar system parameters.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>waveform</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="WaveformSample
+
+
+  
+      dataclass
+   (rad_lab.waveform.WaveformSample)" href="waveform.html#rad_lab.waveform.WaveformSample">WaveformSample</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>WaveformSample created by a factory function.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>return_list</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of <code>Return</code> and <code>Clutter</code> objects (see <code>gen</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random number generator seed for reproducibility. Defaults to 0.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>debug</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If True, plots the RTM after each processing step.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>range_window</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Matched-filter replica weighting (see <code>gen</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>'none'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>range_window_kwargs</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional dict forwarded to the range-window function.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mti_order</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Order of the MTI pulse canceller (see <code>gen</code>).  An
+order-<code>n</code> canceller drops the first <code>n</code> pulses.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+                  <code><span title="tuple">tuple</span>[<span title="numpy.ndarray">ndarray</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>(r_axis, rtm)</code>:</p>
+<ul>
+<li><strong>r_axis</strong> (<em>np.ndarray</em>): 1D range axis [m].</li>
+<li><strong>rtm</strong> (<em>np.ndarray</em>): 2D RTM (signal + noise), shape
+  <code>(n_range_bins, n_pulses - mti_order)</code>, amplitude in Volts.
+  With <code>radar.pri_stagger</code> the range gate (<code>n_range_bins</code>) is
+  the shortest PRI.</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gen_rtm</span><span class="p">(</span>
+    <span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span>
+    <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">,</span>
+    <span class="n">return_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">debug</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">range_window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="n">range_window_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Generate a range-time matrix (RTM) for a single CPI.</span>
+
+<span class="sd">    The first half of `gen`: returns plus noise, matched filter, and optional</span>
+<span class="sd">    MTI, but no Doppler window or slow-time FFT.  Use it where pulses are</span>
+<span class="sd">    integrated non-coherently (range profiles, search displays) rather than</span>
+<span class="sd">    coherently.  For the same arguments, applying `doppler_process` to the</span>
+<span class="sd">    output reproduces `gen` with ``window="none"``.</span>
+
+<span class="sd">    Output amplitudes are in Volts.  To get per-pulse SNR voltage ratio, pass</span>
+<span class="sd">    the RTM through `rtm_to_snr`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        radar: Radar system parameters.</span>
+<span class="sd">        waveform: WaveformSample created by a factory function.</span>
+<span class="sd">        return_list: List of `Return` and `Clutter` objects (see `gen`).</span>
+<span class="sd">        seed: Random number generator seed for reproducibility. Defaults to 0.</span>
+<span class="sd">        debug: If True, plots the RTM after each processing step.</span>
+<span class="sd">        range_window: Matched-filter replica weighting (see `gen`).</span>
+<span class="sd">        range_window_kwargs: Optional dict forwarded to the range-window function.</span>
+<span class="sd">        mti_order: Order of the MTI pulse canceller (see `gen`).  An</span>
+<span class="sd">            order-``n`` canceller drops the first ``n`` pulses.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple: ``(r_axis, rtm)``:</span>
+
+<span class="sd">            - **r_axis** (*np.ndarray*): 1D range axis [m].</span>
+<span class="sd">            - **rtm** (*np.ndarray*): 2D RTM (signal + noise), shape</span>
+<span class="sd">              ``(n_range_bins, n_pulses - mti_order)``, amplitude in Volts.</span>
+<span class="sd">              With ``radar.pri_stagger`` the range gate (``n_range_bins``) is</span>
+<span class="sd">              the shortest PRI.</span>
+<span class="sd">    """</span>
+    <span class="n">r_axis</span><span class="p">,</span> <span class="n">rtm</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_simulate_rtm</span><span class="p">(</span>
+        <span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">return_list</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">debug</span><span class="p">,</span> <span class="n">range_window</span><span class="p">,</span> <span class="n">range_window_kwargs</span><span class="p">,</span> <span class="n">mti_order</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">r_axis</span><span class="p">,</span> <span class="n">rtm</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="rad_lab.rdm.noncoherent_integrate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">noncoherent_integrate</span><span class="p">(</span><span class="n">rtm</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Range profile by non-coherent integration: <code>sum_n |x[n]|^2</code> over pulses.</p>
+<p>The sum discards phase, so it needs no Doppler knowledge.  For an RTM from
+<code>rtm_to_snr</code>, the noise-only output is a sum of <code>N</code> unit-mean
+exponentials (chi-squared with <code>2N</code> DOF, halved), which is the statistic
+<code>detection.threshold_factor_nci</code> thresholds: compare the profile directly
+to <code>threshold_factor_nci(pfa, N)</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>rtm</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>2D RTM, shape <code>(n_range_bins, n_pulses)</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>np.ndarray: 1D integrated power profile, shape <code>(n_range_bins,)</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">noncoherent_integrate</span><span class="p">(</span><span class="n">rtm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Range profile by non-coherent integration: ``sum_n |x[n]|^2`` over pulses.</span>
+
+<span class="sd">    The sum discards phase, so it needs no Doppler knowledge.  For an RTM from</span>
+<span class="sd">    `rtm_to_snr`, the noise-only output is a sum of ``N`` unit-mean</span>
+<span class="sd">    exponentials (chi-squared with ``2N`` DOF, halved), which is the statistic</span>
+<span class="sd">    `detection.threshold_factor_nci` thresholds: compare the profile directly</span>
+<span class="sd">    to ``threshold_factor_nci(pfa, N)``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        rtm: 2D RTM, shape ``(n_range_bins, n_pulses)``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        np.ndarray: 1D integrated power profile, shape ``(n_range_bins,)``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">rtm</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -1668,7 +2376,7 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="tuple">tuple</span>[<span title="matplotlib.pyplot.Figure">Figure</span>, <span title="matplotlib.pyplot.Axes">Axes</span>]</code>
+                  <code><span title="tuple">tuple</span>[<span title="matplotlib.figure.Figure">Figure</span>, <span title="matplotlib.axes.Axes">Axes</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1682,61 +2390,61 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">203</span>
-<span class="normal">204</span>
-<span class="normal">205</span>
-<span class="normal">206</span>
-<span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
-<span class="normal">214</span>
-<span class="normal">215</span>
-<span class="normal">216</span>
-<span class="normal">217</span>
-<span class="normal">218</span>
-<span class="normal">219</span>
-<span class="normal">220</span>
-<span class="normal">221</span>
-<span class="normal">222</span>
-<span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span>
-<span class="normal">228</span>
-<span class="normal">229</span>
-<span class="normal">230</span>
-<span class="normal">231</span>
-<span class="normal">232</span>
-<span class="normal">233</span>
-<span class="normal">234</span>
-<span class="normal">235</span>
-<span class="normal">236</span>
-<span class="normal">237</span>
-<span class="normal">238</span>
-<span class="normal">239</span>
-<span class="normal">240</span>
-<span class="normal">241</span>
-<span class="normal">242</span>
-<span class="normal">243</span>
-<span class="normal">244</span>
-<span class="normal">245</span>
-<span class="normal">246</span>
-<span class="normal">247</span>
-<span class="normal">248</span>
-<span class="normal">249</span>
-<span class="normal">250</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rdm</span><span class="p">(</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rdm</span><span class="p">(</span>
     <span class="n">rdot_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">r_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">cbar_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span>
     <span class="n">volt_to_dbm</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">,</span> <span class="n">plt</span><span class="o">.</span><span class="n">Axes</span><span class="p">]:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Figure</span><span class="p">,</span> <span class="n">Axes</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Plots a range-Doppler matrix (RDM).</span>
 
 <span class="sd">    The RDM shows radar data after pulse compression and Doppler processing.</span>
@@ -1921,7 +2629,7 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="tuple">tuple</span>[<span title="matplotlib.pyplot.Figure">Figure</span>, <span title="matplotlib.pyplot.Axes">Axes</span>]</code>
+                  <code><span title="tuple">tuple</span>[<span title="matplotlib.figure.Figure">Figure</span>, <span title="matplotlib.axes.Axes">Axes</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1935,57 +2643,57 @@ function (e.g. <code>{"at": 60}</code> for Chebyshev).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">253</span>
-<span class="normal">254</span>
-<span class="normal">255</span>
-<span class="normal">256</span>
-<span class="normal">257</span>
-<span class="normal">258</span>
-<span class="normal">259</span>
-<span class="normal">260</span>
-<span class="normal">261</span>
-<span class="normal">262</span>
-<span class="normal">263</span>
-<span class="normal">264</span>
-<span class="normal">265</span>
-<span class="normal">266</span>
-<span class="normal">267</span>
-<span class="normal">268</span>
-<span class="normal">269</span>
-<span class="normal">270</span>
-<span class="normal">271</span>
-<span class="normal">272</span>
-<span class="normal">273</span>
-<span class="normal">274</span>
-<span class="normal">275</span>
-<span class="normal">276</span>
-<span class="normal">277</span>
-<span class="normal">278</span>
-<span class="normal">279</span>
-<span class="normal">280</span>
-<span class="normal">281</span>
-<span class="normal">282</span>
-<span class="normal">283</span>
-<span class="normal">284</span>
-<span class="normal">285</span>
-<span class="normal">286</span>
-<span class="normal">287</span>
-<span class="normal">288</span>
-<span class="normal">289</span>
-<span class="normal">290</span>
-<span class="normal">291</span>
-<span class="normal">292</span>
-<span class="normal">293</span>
-<span class="normal">294</span>
-<span class="normal">295</span>
-<span class="normal">296</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rdm_snr</span><span class="p">(</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rdm_snr</span><span class="p">(</span>
     <span class="n">rdot_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">r_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">cbar_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">volt_ratio_to_db</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">,</span> <span class="n">plt</span><span class="o">.</span><span class="n">Axes</span><span class="p">]:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Figure</span><span class="p">,</span> <span class="n">Axes</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Plots a range-Doppler matrix in terms of Signal-to-Noise Ratio (SNR).</span>
 
 <span class="sd">    Args:</span>
@@ -2110,36 +2818,36 @@ axis and pulse number (slow-time) on the other.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">171</span>
-<span class="normal">172</span>
-<span class="normal">173</span>
-<span class="normal">174</span>
-<span class="normal">175</span>
-<span class="normal">176</span>
-<span class="normal">177</span>
-<span class="normal">178</span>
-<span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span>
-<span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span>
-<span class="normal">196</span>
-<span class="normal">197</span>
-<span class="normal">198</span>
-<span class="normal">199</span>
-<span class="normal">200</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rtm</span><span class="p">(</span><span class="n">r_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_rtm</span><span class="p">(</span><span class="n">r_axis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Plots the magnitude and phase of a range-time matrix (RTM).</span>
 
 <span class="sd">    The RTM shows radar data before Doppler processing, with range on one</span>
@@ -2178,8 +2886,182 @@ axis and pulse number (slow-time) on the other.</p>
 <div class="doc doc-object doc-function">
 
 
+<h2 id="rad_lab.rdm.rtm_to_snr" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">rtm_to_snr</span><span class="p">(</span><span class="n">rtm</span><span class="p">,</span> <span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">mti_order</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Convert a Volt-domain RTM to per-pulse SNR voltage ratio.</p>
+<p>The single-pulse counterpart of <code>to_snr</code>: divides by the noise voltage of
+one matched-filtered pulse, so each RTM sample has unit noise variance and
+a target's peak <code>|x|^2</code> equals its single-pulse SNR.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>rtm</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>RTM returned by <code>gen_rtm</code>, in Volts.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>radar</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Radar
+
+
+  
+      dataclass
+   (rad_lab.pulse_doppler_radar.Radar)" href="pulse_doppler_radar.html#rad_lab.pulse_doppler_radar.Radar">Radar</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same radar used to generate the RTM.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>waveform</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="WaveformSample
+
+
+  
+      dataclass
+   (rad_lab.waveform.WaveformSample)" href="waveform.html#rad_lab.waveform.WaveformSample">WaveformSample</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same waveform used to generate the RTM.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mti_order</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same <code>mti_order</code> passed to <code>gen_rtm</code>.  Defaults to 0.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>np.ndarray: RTM normalised to per-pulse SNR voltage ratio.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rtm_to_snr</span><span class="p">(</span>
+    <span class="n">rtm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">,</span> <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert a Volt-domain RTM to per-pulse SNR voltage ratio.</span>
+
+<span class="sd">    The single-pulse counterpart of `to_snr`: divides by the noise voltage of</span>
+<span class="sd">    one matched-filtered pulse, so each RTM sample has unit noise variance and</span>
+<span class="sd">    a target's peak ``|x|^2`` equals its single-pulse SNR.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        rtm: RTM returned by `gen_rtm`, in Volts.</span>
+<span class="sd">        radar: Same radar used to generate the RTM.</span>
+<span class="sd">        waveform: Same waveform used to generate the RTM.</span>
+<span class="sd">        mti_order: Same ``mti_order`` passed to `gen_rtm`.  Defaults to 0.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        np.ndarray: RTM normalised to per-pulse SNR voltage ratio.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">rtm</span> <span class="o">/</span> <span class="n">_pulse_noise_voltage</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">mti_order</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="rad_lab.rdm.to_snr" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">to_snr</span><span class="p">(</span><span class="n">datacube</span><span class="p">,</span> <span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">to_snr</span><span class="p">(</span><span class="n">datacube</span><span class="p">,</span> <span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">mti_order</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
 
 </h2>
 
@@ -2189,7 +3071,9 @@ axis and pulse number (slow-time) on the other.</p>
         <p>Convert a Volt-domain RDM to SNR voltage ratio.</p>
 <p>Normalises so the peak magnitude equals the range-equation SNR voltage
 and the off-peak noise floor has voltage standard deviation of 1.  Use
-<code>verify_snr</code> to verify against theory.</p>
+<code>verify_snr</code> to verify against theory.  With MTI the noise is no longer
+white: its floor follows the canceller's <code>|H(f)|^2</code> across Doppler, so
+the unit standard deviation holds only on average over Doppler bins.</p>
 <p>Derivation, with unit-amplitude pulse template (<code>|p|=1</code> over duration
 <code>T</code>, <code>N_taps = T·fs</code> samples) and raw (unscaled) matched filter:</p>
 <ul>
@@ -2200,6 +3084,8 @@ and the off-peak noise floor has voltage standard deviation of 1.  Use
   noise variance = <code>N · R·N₀·T·fs²</code>.</li>
 </ul>
 <p>So dividing by <code>fs · sqrt(N · R·N₀·T)</code> yields the SNR voltage ratio.</p>
+<p>An order-<code>n</code> MTI canceller leaves <code>N - n</code> pulses and multiplies the
+white-noise variance by <code>mti.noise_gain</code>, so both enter the normalisation.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -2271,6 +3157,22 @@ and the off-peak noise floor has voltage standard deviation of 1.  Use
                 <em>required</em>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mti_order</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same <code>mti_order</code> passed to <code>gen</code>.  Defaults to 0.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -2300,41 +3202,52 @@ and the off-peak noise floor has voltage standard deviation of 1.  Use
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/rdm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">139</span>
-<span class="normal">140</span>
-<span class="normal">141</span>
-<span class="normal">142</span>
-<span class="normal">143</span>
-<span class="normal">144</span>
-<span class="normal">145</span>
-<span class="normal">146</span>
-<span class="normal">147</span>
-<span class="normal">148</span>
-<span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
-<span class="normal">152</span>
-<span class="normal">153</span>
-<span class="normal">154</span>
-<span class="normal">155</span>
-<span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span>
-<span class="normal">161</span>
-<span class="normal">162</span>
-<span class="normal">163</span>
-<span class="normal">164</span>
-<span class="normal">165</span>
-<span class="normal">166</span>
-<span class="normal">167</span>
-<span class="normal">168</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_snr</span><span class="p">(</span><span class="n">datacube</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_snr</span><span class="p">(</span>
+    <span class="n">datacube</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">radar</span><span class="p">:</span> <span class="n">Radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">:</span> <span class="n">WaveformSample</span><span class="p">,</span> <span class="n">mti_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert a Volt-domain RDM to SNR voltage ratio.</span>
 
 <span class="sd">    Normalises so the peak magnitude equals the range-equation SNR voltage</span>
 <span class="sd">    and the off-peak noise floor has voltage standard deviation of 1.  Use</span>
-<span class="sd">    `verify_snr` to verify against theory.</span>
+<span class="sd">    `verify_snr` to verify against theory.  With MTI the noise is no longer</span>
+<span class="sd">    white: its floor follows the canceller's ``|H(f)|^2`` across Doppler, so</span>
+<span class="sd">    the unit standard deviation holds only on average over Doppler bins.</span>
 
 <span class="sd">    Derivation, with unit-amplitude pulse template (``|p|=1`` over duration</span>
 <span class="sd">    ``T``, ``N_taps = T·fs`` samples) and raw (unscaled) matched filter:</span>
@@ -2347,17 +3260,20 @@ and the off-peak noise floor has voltage standard deviation of 1.  Use
 
 <span class="sd">    So dividing by ``fs · sqrt(N · R·N₀·T)`` yields the SNR voltage ratio.</span>
 
+<span class="sd">    An order-``n`` MTI canceller leaves ``N - n`` pulses and multiplies the</span>
+<span class="sd">    white-noise variance by `mti.noise_gain`, so both enter the normalisation.</span>
+
 <span class="sd">    Args:</span>
 <span class="sd">        datacube: Processed RDM returned by `gen`, in Volts.</span>
 <span class="sd">        radar: Same radar used to generate the RDM.</span>
 <span class="sd">        waveform: Same waveform used to generate the RDM.</span>
+<span class="sd">        mti_order: Same ``mti_order`` passed to `gen`.  Defaults to 0.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        np.ndarray: RDM normalised to SNR voltage ratio.</span>
 <span class="sd">    """</span>
-    <span class="c1"># noise_power(B=1, F, T) = k·T·F is the one-sided PSD N₀ [W/Hz].</span>
-    <span class="n">n0_R</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">RADAR_LOAD</span> <span class="o">*</span> <span class="n">noise_power</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">noise_factor</span><span class="p">,</span> <span class="n">radar</span><span class="o">.</span><span class="n">op_temp</span><span class="p">)</span>
-    <span class="n">noise_v_out</span> <span class="o">=</span> <span class="n">radar</span><span class="o">.</span><span class="n">sample_rate</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">radar</span><span class="o">.</span><span class="n">n_pulses</span> <span class="o">*</span> <span class="n">n0_R</span> <span class="o">*</span> <span class="n">waveform</span><span class="o">.</span><span class="n">pulse_width</span><span class="p">)</span>
+    <span class="n">n_pulses_out</span> <span class="o">=</span> <span class="n">radar</span><span class="o">.</span><span class="n">n_pulses</span> <span class="o">-</span> <span class="n">mti_order</span>
+    <span class="n">noise_v_out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_pulses_out</span><span class="p">)</span> <span class="o">*</span> <span class="n">_pulse_noise_voltage</span><span class="p">(</span><span class="n">radar</span><span class="p">,</span> <span class="n">waveform</span><span class="p">,</span> <span class="n">mti_order</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">datacube</span> <span class="o">/</span> <span class="n">noise_v_out</span>
 </code></pre></div></td></tr></tbody></table></div>
             </details>

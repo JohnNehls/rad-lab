@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/gallery.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -504,6 +504,34 @@
   
   
     <li class="md-nav__item">
+      <a href="mti.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MTI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="range_equation.html" class="md-nav__link">
         
   
@@ -765,6 +793,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rad_lab.noise.gaussian_spectrum_factor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gaussian_spectrum_factor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rad_lab.noise.unity_variance_complex_noise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -935,6 +974,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rad_lab.noise.gaussian_spectrum_factor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;gaussian_spectrum_factor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rad_lab.noise.unity_variance_complex_noise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -977,7 +1027,8 @@
 
         <p>Complex Gaussian noise generation.</p>
 <p>Provides unity-variance complex noise arrays and thermal noise power
-calculations used to populate the receiver noise floor in the datacube.</p>
+calculations used to populate the receiver noise floor in the datacube, and
+<code>gaussian_spectrum_factor</code> for correlated slow-time processes such as clutter.</p>
 
 
 
@@ -1134,8 +1185,7 @@ magnitude of one. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/noise.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">39</span>
-<span class="normal">40</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
@@ -1175,7 +1225,8 @@ magnitude of one. Defaults to False.</p>
 <span class="normal">77</span>
 <span class="normal">78</span>
 <span class="normal">79</span>
-<span class="normal">80</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">band_limited_complex_noise</span><span class="p">(</span>
+<span class="normal">80</span>
+<span class="normal">81</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">band_limited_complex_noise</span><span class="p">(</span>
     <span class="n">f_min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">f_max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">N_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">normalize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -1211,7 +1262,7 @@ magnitude of one. Defaults to False.</p>
     <span class="n">spectrum</span><span class="p">[</span><span class="n">frequency_band_mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">random_phases</span><span class="p">)</span>
 
     <span class="c1"># Inverse FFT to get the time-domain signal</span>
-    <span class="n">noise</span> <span class="o">=</span> <span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">spectrum</span><span class="p">)</span>
+    <span class="n">noise</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">spectrum</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">normalize</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_unit_magnitude</span><span class="p">(</span><span class="n">noise</span><span class="p">)</span>
@@ -1375,8 +1426,7 @@ magnitude of one. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/noise.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 83</span>
-<span class="normal"> 84</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 84</span>
 <span class="normal"> 85</span>
 <span class="normal"> 86</span>
 <span class="normal"> 87</span>
@@ -1422,7 +1472,8 @@ magnitude of one. Defaults to False.</p>
 <span class="normal">127</span>
 <span class="normal">128</span>
 <span class="normal">129</span>
-<span class="normal">130</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gaussian_complex_noise</span><span class="p">(</span>
+<span class="normal">130</span>
+<span class="normal">131</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gaussian_complex_noise</span><span class="p">(</span>
     <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">N_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">normalize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -1470,6 +1521,130 @@ magnitude of one. Defaults to False.</p>
         <span class="k">return</span> <span class="n">_unit_magnitude</span><span class="p">(</span><span class="n">noise</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">noise</span>
+</code></pre></div></td></tr></tbody></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="rad_lab.noise.gaussian_spectrum_factor" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">gaussian_spectrum_factor</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">doppler_std</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Factor <code>L</code> with <code>L @ L^H = R</code> for a Gaussian-spectrum process sampled at <code>times</code>.</p>
+<p>Works for any pulse spacing (constant or staggered PRI).  Sampling the
+continuous-time autocorrelation, rather than shaping an FFT, also aliases
+a spectrum wider than the PRF correctly and avoids a circular (periodic)
+sequence.</p>
+<p>A zero-mean Gaussian PSD of standard deviation <code>sigma_f</code> has
+autocorrelation <code>R(tau) = exp(-2 pi^2 sigma_f^2 tau^2)</code>, so <code>L @ w</code>
+for unit-variance white <code>w</code> is a unit-power sequence with that
+spectrum.  <code>L</code> comes from
+an eigendecomposition rather than Cholesky because <code>R</code> is nearly
+singular for narrow spectra (rank 1 for <code>doppler_std = 0</code>).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>times</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pulse times [s].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>doppler_std</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Standard deviation of the Doppler spectrum [Hz].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/rad_lab/noise.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">gaussian_spectrum_factor</span><span class="p">(</span><span class="n">times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">doppler_std</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Factor ``L`` with ``L @ L^H = R`` for a Gaussian-spectrum process sampled at ``times``.</span>
+
+<span class="sd">    Works for any pulse spacing (constant or staggered PRI).  Sampling the</span>
+<span class="sd">    continuous-time autocorrelation, rather than shaping an FFT, also aliases</span>
+<span class="sd">    a spectrum wider than the PRF correctly and avoids a circular (periodic)</span>
+<span class="sd">    sequence.</span>
+
+<span class="sd">    A zero-mean Gaussian PSD of standard deviation ``sigma_f`` has</span>
+<span class="sd">    autocorrelation ``R(tau) = exp(-2 pi^2 sigma_f^2 tau^2)``, so ``L @ w``</span>
+<span class="sd">    for unit-variance white ``w`` is a unit-power sequence with that</span>
+<span class="sd">    spectrum.  ``L`` comes from</span>
+<span class="sd">    an eigendecomposition rather than Cholesky because ``R`` is nearly</span>
+<span class="sd">    singular for narrow spectra (rank 1 for ``doppler_std = 0``).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        times: Pulse times [s].</span>
+<span class="sd">        doppler_std: Standard deviation of the Doppler spectrum [Hz].</span>
+<span class="sd">    """</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">times</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">doppler_std</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">tau</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">eigvals</span><span class="p">,</span> <span class="n">eigvecs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">eigvecs</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">eigvals</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
 </code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -1556,8 +1731,7 @@ magnitude of one. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/rad_lab/noise.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">23</span>
-<span class="normal">24</span>
+              <div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">24</span>
 <span class="normal">25</span>
 <span class="normal">26</span>
 <span class="normal">27</span>
@@ -1569,7 +1743,8 @@ magnitude of one. Defaults to False.</p>
 <span class="normal">33</span>
 <span class="normal">34</span>
 <span class="normal">35</span>
-<span class="normal">36</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unity_variance_complex_noise</span><span class="p">(</span><span class="n">in_size</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unity_variance_complex_noise</span><span class="p">(</span><span class="n">in_size</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generates complex Gaussian noise with unity variance.</span>
 
