@@ -239,7 +239,7 @@ def array_phase_center(position_ar: np.ndarray, weight_ar: np.ndarray) -> float:
     # Weight magnitudes in both numerator and denominator: a weighted average
     # must be insensitive to element phase, which lives in the pattern, not
     # the aperture centroid.
-    return np.sum(abs(weight_ar) * position_ar) / np.sum(abs(weight_ar))
+    return float(np.sum(abs(weight_ar) * position_ar) / np.sum(abs(weight_ar)))
 
 
 def apply_timeshift_due_to_element_position(
