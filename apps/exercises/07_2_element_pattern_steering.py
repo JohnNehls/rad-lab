@@ -28,10 +28,13 @@ Two element models are used, because each shows something the other cannot:
   a lambda/2 element is nearly isotropic, only -3.9 dB at endfire.
 - **Embedded element, `cos(theta)**q`** (the usual phased-array model). It
   includes the projected-aperture falloff and goes to zero at endfire, as
-  real elements over a ground plane do. `q = 0.5` is an ideal matched element
-  (power ~ cos(theta)); measured elements are typically `q ~ 0.6-0.75`. It has
-  no nulls inside +/-90 deg, so it cannot explain grating-lobe suppression,
-  but it gives realistic scan loss and pointing error (Figures 3 and 4).
+  real elements over a ground plane do. (By image theory, a ground plane acts
+  like a mirror-image element with reversed current; the element and its
+  image cancel along the surface, forcing the null at +/-90 deg.) `q = 0.5`
+  is an ideal matched element (power ~ cos(theta)); measured elements are
+  typically `q ~ 0.6-0.75`. It has no nulls inside +/-90 deg, so it cannot
+  explain grating-lobe suppression, but it gives realistic scan loss and
+  pointing error (Figures 3 and 4).
 
 Figures:
 
