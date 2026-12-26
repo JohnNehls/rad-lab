@@ -89,6 +89,57 @@ def linear_antenna_gain(
     return np.rad2deg(theta_grid), Af
 
 
+def uniform_element_pattern(theta: np.ndarray, width: float) -> np.ndarray:
+    """
+    Voltage pattern of a uniformly illuminated element aperture.
+
+    Each element is modeled as a 1-D aperture of the given width with uniform
+    illumination, whose far-field voltage pattern is a sinc in ``sin(theta)``
+    (Richards, *Fundamentals of Radar Signal Processing*, Sec. 1.3.2).  The
+    total pattern of an array of such elements is the product
+    ``E(theta) = AF(theta) * E_el(theta)`` (Richards eq. 1.16).
+
+    The element pattern is fixed to the element's boresight: electronic
+    steering moves the array factor, not this pattern.
+
+    Args:
+        theta (np.ndarray): Angles in degrees, where 0 is broadside.
+        width (float): Element aperture width, normalized by the signal
+            wavelength.
+
+    Returns:
+        np.ndarray: Real voltage pattern, unity at broadside, with nulls at
+        ``sin(theta) = m / width`` for nonzero integer ``m``.
+    """
+    # np.sinc(x) = sin(pi x) / (pi x)
+    return np.sinc(width * np.sin(np.deg2rad(theta)))
+
+
+def cosine_element_pattern(theta: np.ndarray, q: float = 0.5) -> np.ndarray:
+    """
+    Empirical ``cos(theta)**q`` voltage pattern of an embedded array element.
+
+    The standard phased-array element model.  Unlike `uniform_element_pattern`,
+    it includes the projected-aperture (obliquity) falloff and goes to zero at
+    endfire, as real elements over a ground plane do.
+
+    - ``q = 0.5``: ideal, perfectly matched element; its power pattern
+      ``cos(theta)`` follows the projected aperture area.
+    - ``q ~ 0.6-0.75``: typical measured elements (power ``cos**1.2-1.5``),
+      which fall faster due to mismatch and mutual coupling.
+
+    Args:
+        theta (np.ndarray): Angles in degrees, where 0 is broadside.
+        q (float, optional): Exponent applied to the *voltage* pattern
+            (the power pattern is ``cos(theta)**(2q)``). Defaults to 0.5.
+
+    Returns:
+        np.ndarray: Real voltage pattern, unity at broadside, zero at
+        +/-90 deg and beyond.
+    """
+    return np.clip(np.cos(np.deg2rad(theta)), 0.0, None) ** q
+
+
 def linear_antenna_gain_meters(
     el_pos: np.ndarray,
     fc: float,

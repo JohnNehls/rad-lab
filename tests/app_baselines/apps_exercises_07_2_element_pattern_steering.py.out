@@ -1,0 +1,17 @@
+Figure 1: 8 elements, dx = lambda/2, element sinc(w sin(theta)), w = lambda/2
+	steer [deg] | AF peak [deg] | total peak [deg] | pointing error [deg] | scan loss [dB]
+	          0 |          0.00 |             0.00 |                 0.00 |           0.00
+	         30 |         30.01 |            29.47 |                -0.53 |          -0.90
+	         60 |         59.99 |            58.28 |                -1.72 |          -2.81
+Figure 2: 8 elements, dx = w = lambda, element sinc(w sin(theta))
+	steer [deg] | grating lobe [deg] | mainlobe [dB] | grating lobe [dB]
+	          0 |             -90.00 |          0.00 |            -36.46
+	         20 |             -41.15 |         -1.71 |             -7.22
+Figure 3: 8 elements, dx = lambda/2, element cos(theta)**0.75
+	steer [deg] | AF peak [deg] | total peak [deg] | pointing error [deg] | scan loss [dB]
+	          0 |          0.00 |             0.00 |                 0.00 |           0.00
+	         30 |         30.01 |            29.38 |                -0.62 |          -0.92
+	         60 |         59.99 |            55.93 |                -4.07 |          -4.10
+Figure 4: at 60 deg steer
+	sinc, w = lambda/2  : scan loss =  -2.81 dB, pointing error =  -1.72 deg
+	cos(theta)**0.75    : scan loss =  -4.10 dB, pointing error =  -4.07 deg
