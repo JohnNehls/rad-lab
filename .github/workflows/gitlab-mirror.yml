@@ -1,4 +1,6 @@
 # Mirror every branch and tag push to GitLab so its CI pipeline (.gitlab-ci.yml) runs there too.
+# Branches and tags deleted on GitHub are deleted on GitLab as well. GitHub runs `delete`
+# events only from the workflow file on the default branch.
 # GitHub is the source of truth: the push is forced, so never commit directly on GitLab.
 # Requires the GITLAB_TOKEN repo secret (GitLab project access token, write_repository scope).
 
@@ -8,12 +10,14 @@ on:
   push:
     branches: ["**"]
     tags: ["**"]
+  delete:
 
 permissions:
   contents: read
 
 jobs:
   mirror:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,3 +28,27 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           git push --force "https://oauth2:${GITLAB_TOKEN}@gitlab.com/JohnNehls/rad-lab.git" "${GITHUB_REF}:${GITHUB_REF}"
+
+  delete:
+    if: github.event_name == 'delete'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete from GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          REF_NAME: ${{ github.event.ref }}
+          REF_TYPE: ${{ github.event.ref_type }}
+        run: |
+          case "$REF_TYPE" in
+            branch) ref="refs/heads/$REF_NAME" ;;
+            tag) ref="refs/tags/$REF_NAME" ;;
+            *) echo "Unexpected ref type: $REF_TYPE"; exit 1 ;;
+          esac
+          url="https://oauth2:${GITLAB_TOKEN}@gitlab.com/JohnNehls/rad-lab.git"
+          found=$(git ls-remote "$url" "$ref")  # a failure here (e.g. bad token) fails the job
+          if [ -z "$found" ]; then
+            echo "$ref is not on GitLab; nothing to delete"
+            exit 0
+          fi
+          git init --quiet .
+          git push "$url" --delete "$ref"
